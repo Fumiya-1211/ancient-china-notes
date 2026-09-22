@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国古代史 まとめ 授業ノート</title>
+<style>
+/* Hallmark · macrostructure: Long Document · genre: editorial · tone: 学術・落ち着き · anchor hue: 墨(charcoal)+朱(vermilion) */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+/* 配色は _共通デザイン/DESIGN-SYSTEM.md の theme-editorial を科目別に振り直したもの(hex はハウス仕様に合わせる) */
+
+/* ==== tokens(共通デザイントークン。DESIGN-SYSTEM.md 準拠) ==== */
+:root {
+  --brand:#33312b; --brand-strong:#1b1a16; --brand-soft:#f2efe6; --accent:#a8342a;
+  --ink:#1c1b17; --ink-soft:#43413a; --muted:#7b766a;
+  --bg:#ffffff; --bg-subtle:#f6f3ec; --surface:#ffffff;
+  --line:#e2ddd0; --line-soft:#eeebe2;
+  --font-sans:"Inter","Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-serif:"Charter","Georgia","Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;
+  --fs-xs:.75rem; --fs-sm:.875rem; --fs-base:1rem; --fs-lg:1.25rem;
+  --leading:1.85;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+  --radius-sm:8px; --radius:14px; --radius-full:999px;
+  --shadow:0 2px 8px rgba(28,27,23,.06),0 1px 2px rgba(28,27,23,.04);
+  --shadow-lg:0 12px 32px rgba(28,27,23,.10);
+  --measure:720px;
+}
+
+html,body{overflow-x:clip;}
+body{font-family:var(--font-serif);font-size:11.5pt;line-height:var(--leading);color:var(--ink);background:var(--bg-subtle);margin:0;}
+.page{max-width:760px;margin:32px auto;background:var(--bg);padding:64px 72px;box-shadow:var(--shadow-lg);border-radius:4px;}
+
+.report-head{border-bottom:3px solid var(--brand);padding-bottom:var(--sp-4);margin-bottom:var(--sp-7);}
+.report-head .eyebrow{font-family:var(--font-sans);font-size:var(--fs-sm);letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:var(--sp-2);}
+.report-head h1{font-family:var(--font-sans);font-size:24pt;line-height:1.3;margin:0 0 var(--sp-2);overflow-wrap:anywhere;min-width:0;}
+.report-head .sub{font-family:var(--font-sans);font-size:13pt;color:var(--ink-soft);font-weight:400;margin:0 0 var(--sp-3);}
+.report-head .meta{font-family:var(--font-sans);color:var(--muted);font-size:var(--fs-sm);}
+
+h1,h2,h3,h4{font-family:var(--font-sans);line-height:1.35;font-style:normal;overflow-wrap:anywhere;min-width:0;}
+h2{font-size:15.5pt;margin:1.8em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--line);color:var(--brand-strong);}
+h3{font-size:12.5pt;color:var(--ink-soft);margin:1.5em 0 .4em;}
+h4{font-size:11pt;color:var(--brand-strong);margin:1.2em 0 .3em;}
+p{margin:0 0 1em;text-align:justify;}
+.lead{font-size:12.5pt;color:var(--ink-soft);font-family:var(--font-sans);text-align:left;line-height:1.8;}
+ul,ol{padding-left:1.4em;margin:0 0 1em;}
+li{margin:.4em 0;}
+strong{color:var(--brand-strong);}
+
+blockquote{margin:1em 0;padding:.7em 1.2em;border-left:3px solid var(--brand);background:var(--brand-soft);color:var(--ink-soft);border-radius:0 6px 6px 0;font-family:var(--font-sans);font-size:var(--fs-sm);line-height:1.75;}
+blockquote cite{display:block;margin-top:.5em;color:var(--muted);font-style:normal;font-size:var(--fs-xs);}
+.callout{font-family:var(--font-sans);font-size:var(--fs-sm);border-left:4px solid var(--accent);background:#fbf1ee;padding:12px 16px;border-radius:0 8px 8px 0;margin:1.2em 0;color:var(--ink-soft);line-height:1.75;}
+.callout strong{color:var(--accent);}
+
+table{border-collapse:collapse;width:100%;font-family:var(--font-sans);font-size:9.8pt;margin:1.2em 0;}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65;}
+thead th{background:var(--bg-subtle);border-bottom:2px solid var(--line);color:var(--brand-strong);}
+.table-wrap{overflow-x:auto;}
+
+.toc{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--bg-subtle);border-radius:var(--radius-sm);padding:var(--sp-5) var(--sp-6);margin:0 0 var(--sp-7);}
+.toc div.ttl{font-weight:700;color:var(--brand-strong);margin-bottom:var(--sp-2);letter-spacing:.04em;}
+.toc ol{margin:0 0 .6em;padding-left:1.3em;}
+.toc li{margin:.25em 0;}
+.toc .part-label{font-size:var(--fs-xs);letter-spacing:.06em;color:var(--accent);font-weight:700;margin-top:.9em;}
+.toc a{color:var(--ink-soft);text-decoration:none;}
+.toc a:hover{color:var(--accent);text-decoration:underline;}
+.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px;}
+
+.part-open{margin:var(--sp-8) 0 var(--sp-5);padding:var(--sp-5) 0 0;border-top:3px solid var(--brand);}
+.part-open .num{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:.12em;color:var(--accent);font-weight:700;}
+.part-open h2{border:0;margin:.2em 0 .3em;padding:0;font-size:19pt;color:var(--brand-strong);}
+.part-open .zh{font-family:var(--font-sans);color:var(--muted);font-size:var(--fs-sm);}
+.zh-inline{font-family:var(--font-sans);color:var(--muted);font-size:.86em;font-weight:400;}
+
+.goals{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--brand-soft);border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-5);margin:0 0 var(--sp-6);color:var(--ink-soft);line-height:1.75;}
+.goals .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:.3em;}
+.goals ul{margin:0;padding-left:1.2em;}
+
+/* 発掘史のたて年表 */
+.timeline{font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.4em 0;border-left:2px solid var(--line);padding-left:var(--sp-5);}
+.timeline .row{position:relative;margin:0 0 var(--sp-5);}
+.timeline .row::before{content:"";position:absolute;left:calc(-1 * var(--sp-5) - 5px);top:.55em;width:8px;height:8px;border-radius:var(--radius-full);background:var(--accent);}
+.timeline .yr{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+.timeline .what{color:var(--brand-strong);font-weight:700;margin-top:1px;}
+.timeline .desc{color:var(--ink-soft);margin-top:2px;line-height:1.7;}
+
+/* 層累(伝説が積み上がるようす) */
+.strata{font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.3em 0;}
+.strata .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:var(--sp-3);}
+.strata .layer{border-left:3px solid var(--line);padding:8px 0 8px 14px;margin:0 0 6px;color:var(--ink-soft);line-height:1.7;}
+.strata .layer .era{display:block;font-size:var(--fs-xs);letter-spacing:.06em;color:var(--muted);font-weight:700;}
+.strata .layer.l2{margin-left:14px;border-left-color:#cfc6b2;}
+.strata .layer.l3{margin-left:28px;border-left-color:#bda98f;}
+.strata .layer.l4{margin-left:42px;border-left-color:var(--accent);}
+.strata .foot{color:var(--muted);font-size:var(--fs-xs);margin-top:var(--sp-3);line-height:1.7;}
+
+/* 二つの伝承を並べる */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4);font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.2em 0;}
+.pair .card{background:var(--bg-subtle);border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-5);line-height:1.7;color:var(--ink-soft);}
+.pair .card .hd{font-weight:700;color:var(--brand-strong);margin-bottom:.3em;}
+.pair .card .src{display:block;font-size:var(--fs-xs);color:var(--muted);margin-bottom:.5em;}
+
+.glossary dt{font-family:var(--font-sans);font-weight:700;color:var(--brand-strong);margin-top:1em;font-size:10.5pt;}
+.glossary dd{margin:.2em 0 0;}
+
+.note-gap{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--muted);border-left:3px solid var(--line);padding:.5em 0 .5em 12px;margin:var(--sp-7) 0 0;line-height:1.75;}
+.backlink{font-family:var(--font-sans);font-size:var(--fs-sm);margin-top:var(--sp-6);}
+.backlink a{color:var(--accent);text-decoration:none;}
+.backlink a:hover{text-decoration:underline;}
+.backlink a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+@page{size:A4;margin:20mm;}
+@media print{
+  body{background:#fff;}
+  .page{box-shadow:none;margin:0;max-width:100%;padding:0;border-radius:0;}
+  h2,h3{break-after:avoid;}
+  table,blockquote,.strata,.timeline,.pair{break-inside:avoid;}
+  .backlink{display:none;}
+}
+@media (max-width:640px){
+  .pair{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:480px){
+  .page{padding:32px 20px;margin:0;box-shadow:none;}
+  .report-head h1{font-size:19pt;}
+  .report-head .sub{font-size:11.5pt;}
+  .part-open h2{font-size:16pt;}
+  .strata .layer.l2{margin-left:8px;}
+  .strata .layer.l3{margin-left:16px;}
+  .strata .layer.l4{margin-left:24px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="report-head">
+    <div class="eyebrow">中国古代史 ・ 授業ノート</div>
+    <h1>文献を疑い、土を掘って確かめる</h1>
+    <div class="sub">夏・商・西周は、どこまで「あった」と言えるのか</div>
+    <div class="meta">2026年9月22日 ・ これまでの授業の通しまとめ</div>
+  </header>
+
+  <p class="lead">
+    この授業の骨格は、実はひとつの問いに集約できます。
+    <strong>「文字で残った話のうち、どこまでが本当にあったことなのか。それをどうやって確かめるのか」</strong>。
+    答えの出し方は二段構えです。まず<strong>文献を疑う</strong>(疑古派・層累説)。
+    次に<strong>土の中から出たもので確かめる</strong>(二重証拠法・考古学)。
+    夏→商→西周という王朝の話も、禹や伊尹や嫦娥といった人物・伝承の話も、
+    すべてこの「疑って、掘って、確かめる」という一本の軸にぶら下がっています。
+    このノートはその軸の順に並べ直したものです。中国語のスライドなので、見出しには原語を併記しました。
+  </p>
+
+  <nav class="toc">
+    <div class="ttl">目次</div>
+    <div class="part-label">第1部 ・ 方法 ― どうやって古代を確かめるか</div>
+    <ol>
+      <li><a href="#s1">疑古派と層累説 ― 伝説は後から積み上がる</a></li>
+      <li><a href="#s2">二重証拠法 ― 紙の上と地面の下を突き合わせる</a></li>
+      <li><a href="#s3">走出疑古時代 ― 疑うだけの段階を出る</a></li>
+      <li><a href="#s4">国家プロジェクトと時代区分</a></li>
+    </ol>
+    <div class="part-label">第2部 ・ 現場 ― 発掘が変えたもの</div>
+    <ol start="5">
+      <li><a href="#s5">アンダーソンと仰韶文化</a></li>
+      <li><a href="#s6">竜骨から甲骨文へ ― 王懿栄と殷墟</a></li>
+      <li><a href="#s7">二里頭・良渚・石峁・琉璃河</a></li>
+      <li><a href="#s8">利簋と何尊 ― 青銅器が語る年代と「中国」</a></li>
+    </ol>
+    <div class="part-label">第3部 ・ 王朝 ― 夏・商・西周</div>
+    <ol start="9">
+      <li><a href="#s9">夏 ― 禹・啓・桀</a></li>
+      <li><a href="#s10">商(殷) ― 湯・伊尹・盤庚・紂王</a></li>
+      <li><a href="#s11">西周 ― 共主と天命</a></li>
+    </ol>
+    <div class="part-label">第4部 ・ 読み方 ― 伝承と史料批判</div>
+    <ol start="12">
+      <li><a href="#s12">層累化の実例 ― 后羿と嫦娥</a></li>
+      <li><a href="#s13">春秋戦国への接続 ― 趙・陳・田氏代斉</a></li>
+      <li><a href="#s14">司馬遷と『史記』の信頼性</a></li>
+      <li><a href="#gloss">用語集(中日対訳)</a></li>
+    </ol>
+  </nav>
+
+  <!-- ======================= 第1部 ======================= -->
+  <div class="part-open">
+    <div class="num">PART 1</div>
+    <h2>方法 ― どうやって古代を確かめるか</h2>
+    <div class="zh">方法论 与 史学史</div>
+  </div>
+
+  <div class="goals">
+    <div class="ttl">この部で押さえること</div>
+    <ul>
+      <li>古い話ほど古いとは限らない、という発想の転換(層累説)</li>
+      <li>証拠は<strong>出どころが別々</strong>でなければ意味がない、という考え方(二重証拠法)</li>
+      <li>疑う段階 → 掘って再評価する段階、という史学史の流れ</li>
+    </ul>
+  </div>
+
+  <h2 id="s1">1. 疑古派と層累説 <span class="zh-inline">疑古派 · 层累地造成的中国古史</span></h2>
+
+  <p>
+    出発点は<strong>顧頡剛</strong>(こ・けつごう / 顾颉刚)という学者です。1920年代に『<strong>古史辨</strong>』(古史弁)という
+    論集を出し、それまで当たり前だった「中国には黄帝から連なる長い歴史がある」という前提そのものを疑いました。
+    彼の中心的な主張が<strong>層累説</strong>(层累地造成的中国古史 ＝ 古代史は層のように積み重ねて作られた)です。
+  </p>
+
+  <h3>層累説の3つの言い分</h3>
+  <ol>
+    <li><strong>時代が下るほど、語られる古代史が長くなる</strong>(时代愈后，传说的古史期愈长)</li>
+    <li><strong>時代が下るほど、伝説の中心人物が偉大になる</strong>(时代愈后，传说中的中心人物愈放大)</li>
+    <li>古代の「本当の姿」は分からなくても、<strong>その話がいつどう変わったかは分かる</strong></li>
+  </ol>
+
+  <p>
+    3番目が一番大事です。顧頡剛は「本当はどうだったか」を突き止めようとしたのではなく、
+    <strong>「この話はいつ生まれたか」を突き止めよう</strong>としました。研究の対象を
+    「古代そのもの」から「古代についての語り」へずらした、というのがこの人の功績です。
+  </p>
+
+  <div class="strata">
+    <div class="ttl">層累説の見本 ― 「一番古い人物」は時代が下るほど古くなる</div>
+    <div class="layer"><span class="era">西周ごろの文献</span>さかのぼれる最古の人物は<strong>禹</strong>どまり</div>
+    <div class="layer l2"><span class="era">春秋〜孔子のころ</span>その手前に<strong>堯・舜</strong>が足される</div>
+    <div class="layer l3"><span class="era">戦国</span>さらに手前に<strong>黄帝・神農</strong>が足される</div>
+    <div class="layer l4"><span class="era">秦〜漢以降</span>もっと手前に<strong>三皇</strong>、最後に<strong>盤古</strong>(天地開闢)が足される</div>
+    <div class="foot">
+      新しい時代の文献ほど「より古い時代の話」を持っている。これは普通に考えれば逆で、
+      本当に古くから伝わっていたなら、古い文献にこそ載っているはずです。
+      つまり<strong>古さは後から作られた</strong> ― これが層累説の核心。
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 層累説は「古代史は嘘だ」という主張ではない。
+    <strong>「古代史という語りが、いつ、どの順番で積み上がったかを分ける」</strong>方法論。
+    嘘か本当かの二択にしない点が、後の二重証拠法につながる。
+  </div>
+
+  <h3>疑古のやりすぎ、という副作用</h3>
+  <p>
+    ただし疑古派は振れすぎました。「東周より前には信頼できる歴史はない」といった極端な立場が生まれ、
+    夏も商も実在が疑われた時期があります。ここで登場するのが、次の二重証拠法と、実際の発掘です。
+  </p>
+
+  <h2 id="s2">2. 二重証拠法 ― 紙の上と地面の下 <span class="zh-inline">二重证据法</span></h2>
+
+  <p>
+    <strong>王国維</strong>(おう・こくい / 王国维)が1925年に清華で講じた『古史新証』で示した手法です。考え方は単純です。
+  </p>
+
+  <blockquote>
+    紙の上の材料(<strong>紙上之材料</strong> ＝ 伝世文献)と、地面の下から出た新しい材料(<strong>地下之新材料</strong> ＝ 甲骨文・金文などの出土資料)を
+    突き合わせ、一致するところを史実とみなす。
+    <cite>王国維『古史新証』の趣旨</cite>
+  </blockquote>
+
+  <p>
+    なぜこれが強いかというと、<strong>2つの証拠の出どころが完全に別だから</strong>です。
+    文献どうしを比べても、後の本が前の本を写しているだけなら、何冊一致しても意味がありません(同じ噂を何人から聞いても裏は取れない、のと同じ)。
+    ところが甲骨文は<strong>商の王室が当時その場で刻んだもの</strong>で、後世の書き写しが入りようがない。
+    つまり文献とは独立した証人です。
+  </p>
+
+  <h3>実際に効いた例 ― 『史記』殷本紀の王名リスト</h3>
+  <p>
+    王国維は『殷卜辞中所見先公先王考』で、甲骨文に出てくる商王の名前を、
+    司馬遷『史記』殷本紀の王の系譜と照合しました。結果、<strong>王名と順番がほぼ一致</strong>した。
+    これは「司馬遷は1000年以上前の王の名前を、かなり正確に伝えていた」ということであり、
+    同時に「<strong>商王朝は実在した</strong>」という証明にもなりました。疑古の流れに最初のブレーキをかけた仕事です。
+  </p>
+
+  <h2 id="s3">3. 走出疑古時代 ― 疑うだけの段階を出る <span class="zh-inline">走出疑古时代</span></h2>
+  <p>
+    1992年に<strong>李学勤</strong>(り・がくきん / 李学勤)が出した提言で、そのまま合言葉になりました。趣旨は
+    「疑古派の仕事は正しかった。しかし今は、<strong>考古学の成果を使って文献をもう一度評価し直す</strong>段階だ」というもの。
+    疑古 → 釈古(文献を読み直す)という順番の整理です。
+  </p>
+  <p>
+    ただし批判もあります。「疑うのをやめよう」というスローガンとして使われると、
+    証拠が足りないまま文献を信じる口実になりかねない。授業の立場としては、
+    <strong>信じる/疑うの二択ではなく、「どの証拠で、どこまで言えるか」を毎回はっきりさせる</strong>のが正解です。
+  </p>
+
+  <h2 id="s4">4. 国家プロジェクトと時代区分 <span class="zh-inline">夏商周断代工程 · 中华文明探源工程</span></h2>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:11em">プロジェクト</th><th>やっていること</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>夏商周断代工程</strong><br><span class="zh-inline">1996〜2000年</span></td>
+        <td>夏・商・周の<strong>年代を数字で確定</strong>しにいった国家プロジェクト。<strong>炭素14年代測定</strong>(C-14 ＝ 生き物の体に残る放射性炭素の減り方から年代を逆算する方法)、天文計算、文献、考古層位を組み合わせた。武王が商を滅ぼした年を<strong>前1046年</strong>とするなど、一本の年表を出した。ただし国内外に「精度を出しすぎでは」という批判もあり、<strong>確定版ではなく一つの有力案</strong>として扱う。</td>
+      </tr>
+      <tr>
+        <td><strong>中華文明探源工程</strong><br><span class="zh-inline">2001年〜</span></td>
+        <td>年代ではなく<strong>「文明はいつ・どこで始まったか」</strong>を追うプロジェクト。良渚・陶寺・石峁・二里頭などの大遺跡を軸に、都市・階層・宮殿・大規模工事といった<strong>文明の条件</strong>がいつ揃ったかを検討する。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>古国時代 → 王朝時代</h3>
+  <p>
+    探源工程から出てきた時代区分の考え方です。従来は「夏から歴史が始まる」でしたが、
+    夏より前にも<strong>城壁・宮殿・身分差・広域の交流</strong>を持った政治体がいくつもあったことが発掘で分かってきた。
+    それらを<strong>古国時代</strong>と呼び、その後に一つの王権が広い範囲を束ねる<strong>王朝時代</strong>が来る、と二段に分ける。
+  </p>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 「中国文明は黄河流域で一本の線として始まった」という古い図式が崩れ、
+    <strong>長江下流(良渚)や北方(石峁)にも同時並行で高度な社会があった</strong>という多元的な見方に変わった。
+    王朝の一本線ではなく、<strong>複数の古国から一つの王朝へ</strong>という形。
+  </div>
+
+  <!-- ======================= 第2部 ======================= -->
+  <div class="part-open">
+    <div class="num">PART 2</div>
+    <h2>現場 ― 発掘が変えたもの</h2>
+    <div class="zh">考古发现 与 发掘史</div>
+  </div>
+
+  <div class="timeline">
+    <div class="row">
+      <div class="yr">1899年ごろ</div>
+      <div class="what">王懿栄が甲骨文に気づく</div>
+      <div class="desc">漢方薬「竜骨」に刻まれた文字を、古代の文字だと見抜いた。</div>
+    </div>
+    <div class="row">
+      <div class="yr">1921年</div>
+      <div class="what">アンダーソンが仰韶文化を発見</div>
+      <div class="desc">河南省の仰韶村で彩文土器を確認。中国考古学の出発点。</div>
+    </div>
+    <div class="row">
+      <div class="yr">1928年〜</div>
+      <div class="what">殷墟(安陽)の科学的発掘が始まる</div>
+      <div class="desc">甲骨が大量に出土し、商王朝の実在が確定した。</div>
+    </div>
+    <div class="row">
+      <div class="yr">1959年</div>
+      <div class="what">二里頭遺跡が見つかる</div>
+      <div class="desc">「夏を探す」という明確な目的での調査から発見された。</div>
+    </div>
+    <div class="row">
+      <div class="yr">1976年</div>
+      <div class="what">婦好墓が未盗掘で発見される</div>
+      <div class="desc">甲骨文に出てくる人物の墓が、そのまま出てきた稀有な例。</div>
+    </div>
+    <div class="row">
+      <div class="yr">1996年〜</div>
+      <div class="what">夏商周断代工程 / 中華文明探源工程</div>
+      <div class="desc">発掘の成果を年代と文明論にまとめる国家プロジェクトへ。</div>
+    </div>
+  </div>
+
+  <h2 id="s5">5. アンダーソンと仰韶文化 <span class="zh-inline">安特生 · 仰韶文化</span></h2>
+  <p>
+    <strong>ヨハン・グンナー・アンダーソン</strong>(Johan Gunnar Andersson / 安特生)は<strong>スウェーデン人の地質学者</strong>で、
+    もともとは鉱物資源の調査で中国政府に雇われていた人です。考古学者として来たのではない、という点がまず面白い。
+  </p>
+  <ul>
+    <li><strong>1921年</strong>、河南省<strong>仰韶村</strong>で彩文土器(彩陶)を伴う新石器時代の文化を確認 ― これが<strong>仰韶文化</strong>。中国で初めて発掘によって定義された先史文化になった</li>
+    <li>著書『<strong>An Early Chinese Culture</strong>』(1923年) ― 仰韶文化を学界に示した報告</li>
+    <li>著書『<strong>Children of the Yellow Earth</strong>』(1934年) ― 黄土地帯の調査をまとめた一般向けの本。邦訳は『黄土地帯』</li>
+    <li><strong>北京原人</strong>の発見にもつながる<strong>周口店</strong>の調査に関与した</li>
+  </ul>
+  <div class="callout">
+    <strong>補足(授業の筋に効く話):</strong> アンダーソンは当初、仰韶の彩陶が中央アジアの土器に似ていることから
+    <strong>「中国文化は西から来た」(中国文化西来説)</strong>と考えた。これは後の発掘で否定される。
+    <strong>発見した本人の解釈が間違っていても、発見そのものは残る</strong> ―
+    考古学の証拠と、その解釈は別物だという良い例。
+  </div>
+
+  <h2 id="s6">6. 竜骨から甲骨文へ ― 王懿栄と殷墟 <span class="zh-inline">龙骨 · 甲骨文 · 殷墟</span></h2>
+
+  <h3>薬屋で売られていた史料</h3>
+  <p>
+    <strong>竜骨</strong>(龍骨)は、漢方で古くから使われてきた薬材です。「竜の骨」とされていましたが、
+    実際には<strong>化石化した哺乳類の骨</strong>や、古代の亀の甲羅・獣骨でした。
+    つまり<strong>史料が砕かれて薬として飲まれていた</strong>わけで、失われた分がどれだけあるか分かりません。
+  </p>
+  <p>
+    これに気づいたのが<strong>王懿栄</strong>(おう・いえい / 王懿荣)です。清末の学者で、
+    自分の薬に混じっていた竜骨に規則的な刻線があるのを見て、<strong>古代の文字だと見抜いた</strong>と伝えられます。
+    伝承的な脚色を含むという指摘もありますが、彼が最初に甲骨文を文字として認めた人物であることは動きません。
+  </p>
+
+  <h3>殷墟 ― 商王朝が「証明された」場所</h3>
+  <p>
+    甲骨の出どころをたどると、河南省安陽の<strong>殷墟</strong>に行き着きました。
+    <strong>1928年から科学的な発掘</strong>が始まり、甲骨が大量に出土します。ここで起きたことが決定的でした。
+  </p>
+  <ul>
+    <li><strong>甲骨文</strong>は現存最古の体系的な漢字資料。占いの記録(卜辞)で、王が何を問い、どう判断したかが書かれている</li>
+    <li>その中の<strong>商王の名前と系譜</strong>が、『史記』殷本紀のリストとほぼ一致した ― <strong>商王朝の実在が証明された</strong></li>
+    <li><strong>婦好</strong>(ふこう) ― 甲骨文に頻出する武丁の妃。1976年に未盗掘の墓が見つかり、青銅器・玉器が大量に出土した。像も作られている。<strong>文字に出てくる個人の墓が実際に出た</strong>数少ない例</li>
+    <li><strong>車馬坑</strong> ― 馬と戦車を埋めた遺構。商の軍事と身分秩序がそのまま形で残っている</li>
+  </ul>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 殷墟は「二重証拠法が実際に成功した現場」。
+    文献(史記)＋出土資料(甲骨文)が一致 → 商は実在。
+    <strong>夏がまだ同じ水準に達していないのは、夏の同時代文字がまだ見つかっていないから</strong>。
+    これが夏と商の決定的な差。
+  </div>
+
+  <h2 id="s7">7. 二里頭・良渚・石峁・琉璃河 <span class="zh-inline">二里头 · 良渚 · 石峁 · 琉璃河</span></h2>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:9em">遺跡</th><th style="width:7em">場所</th><th>何が重要か</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>二里頭遺跡</strong><br><span class="zh-inline">二里头</span></td>
+        <td>河南省<br>偃師</td>
+        <td><strong>夏王朝の実在を示す最有力候補</strong>。宮殿の基壇、計画的な道路、青銅器の工房、緑松石(トルコ石)の龍形器などが出た。時期も場所も文献の夏に合う。ただし<strong>「夏」と自称する文字資料は出ていない</strong>ので、「夏だと確定した」とは言えない。</td>
+      </tr>
+      <tr>
+        <td><strong>良渚</strong><br><span class="zh-inline">良渚</span></td>
+        <td>長江<br>下流域</td>
+        <td>黄河ではなく<strong>長江</strong>に高度な社会があったことを示す。巨大な城址、大規模な水利施設、玉琮などの玉器。階層社会の証拠が揃い、<strong>「中華文明5000年」の根拠</strong>として探源工程が重視する。</td>
+      </tr>
+      <tr>
+        <td><strong>石峁遺跡</strong><br><span class="zh-inline">石峁</span></td>
+        <td>陝西省<br>神木</td>
+        <td><strong>石で築いた巨大な城壁</strong>を持つ北方の大型都市遺跡。中原の外にも同格の政治体があったことを示し、「一元的な中原起源」像を崩す。</td>
+      </tr>
+      <tr>
+        <td><strong>琉璃河遺跡</strong><br><span class="zh-inline">琉璃河</span></td>
+        <td>北京<br>郊外</td>
+        <td><strong>西周初期の燕国の都</strong>。銘文入りの青銅器が出土し、周が遠隔地に一族・功臣を配置した(封建)ことを実物で裏づける。北京という土地が西周までさかのぼることも示した。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="s8">8. 利簋と何尊 ― 青銅器が語る年代と「中国」 <span class="zh-inline">利簋 · 何尊</span></h2>
+  <p>
+    青銅器の内側に鋳込まれた文字を<strong>金文</strong>(きんぶん)といいます。作られた瞬間の記録なので、
+    甲骨文と同じく<strong>後世の書き換えが入らない一次資料</strong>です。授業で出た2点はどちらも決定的な内容でした。
+  </p>
+
+  <div class="pair">
+    <div class="card">
+      <div class="hd">利簋(りき)</div>
+      <span class="src">西周初期の青銅の器</span>
+      武王が商を討った<strong>その日の記録</strong>が刻まれている。干支(甲子の日)と天文に関わる記述があり、
+      これを天文計算と突き合わせることで<strong>周の建国年を絞り込む決め手</strong>になった。
+      夏商周断代工程が<strong>前1046年</strong>という数字を出した根拠の一つ。
+    </div>
+    <div class="card">
+      <div class="hd">何尊(かそん)</div>
+      <span class="src">西周初期の青銅の酒器</span>
+      銘文の中に<strong>「宅茲中國」</strong>(ここ中国に居を定める)という句がある。
+      これが<strong>「中国」という語の現存最古の用例</strong>。
+      ただし当時の意味は今の国名ではなく、<strong>「中央の地域・都のあるところ」</strong>という場所の呼び方。
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 「中国」という言葉は、最初は<strong>国の名前ではなく場所の名前</strong>だった。
+    国号として意識されるのはずっと後。
+    言葉の意味が後から国家の名前へ移っていく過程そのものが、層累説の対象になる。
+  </div>
+
+  <!-- ======================= 第3部 ======================= -->
+  <div class="part-open">
+    <div class="num">PART 3</div>
+    <h2>王朝 ― 夏・商・西周</h2>
+    <div class="zh">夏 · 商 · 西周</div>
+  </div>
+
+  <h2 id="s9">9. 夏 ― 禹・啓・桀 <span class="zh-inline">夏朝：禹 · 启 · 桀</span></h2>
+
+  <h3>禹と治水 ― 「塞ぐ」から「導く」へ</h3>
+  <p>
+    夏の話は<strong>大禹治水</strong>(だいうちすい)から始まります。筋はこうです。
+    まず父の<strong>鯀</strong>(こん)が洪水を<strong>堤防で塞ぐ</strong>やり方で治めようとして失敗し、罰せられる。
+    子の<strong>禹</strong>が引き継ぎ、発想を<strong>「塞ぐ」から「導く」(疏導)へ転換</strong>して、
+    水路を掘って水を流す方式に変えた。<strong>13年かけて</strong>やり遂げ、その功績で天下を得た ―
+    という伝承です(自宅の前を三度通っても入らなかった、という「三過家門而不入」の逸話もここ)。
+  </p>
+  <div class="callout">
+    <strong>史料批判の視点:</strong> この話は「治水という<strong>広域の大工事を指揮できる権力</strong>が生まれた」ことの物語化として読める。
+    大規模な水利工事には多くの人手を動員する仕組みが要る ― つまり<strong>国家の誕生の比喩</strong>。
+    実際、良渚では巨大な水利施設が発掘されている。
+  </div>
+
+  <h3>啓 ― 禅譲から世襲へ</h3>
+  <p>
+    禹までは<strong>禅譲</strong>(有徳の他人に位を譲る)とされてきたのが、禹の子<strong>啓</strong>(けい)の代で
+    <strong>世襲</strong>(親から子へ継ぐ)に変わった、と伝えられます。ここが
+    <strong>「王朝」が始まる瞬間</strong>として語られる転換点です。
+    権力が「その人の徳」ではなく「その家の血」に属するようになった、ということ。
+  </p>
+
+  <h3>桀 ― 最後の王は暴君として描かれる</h3>
+  <p>
+    夏の最後の王が<strong>桀</strong>(けつ / 本名は履癸)で、典型的な暴君として描かれます。
+    ここで気づくべきなのは、<strong>商の最後の王・紂とほとんど同じ型で語られている</strong>ことです。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:10em">物語の部品</th><th>夏の桀</th><th>商の紂</th></tr></thead>
+    <tbody>
+      <tr><td>寵愛した女性</td><td>末喜</td><td>妲己</td></tr>
+      <tr><td>奢りの象徴</td><td>酒池肉林などの逸話</td><td>酒池肉林などの逸話</td></tr>
+      <tr><td>殺された忠臣</td><td>関龍逢</td><td>比干</td></tr>
+      <tr><td>滅ぼした相手</td><td>商の湯</td><td>周の武王</td></tr>
+      <tr><td>決戦</td><td>鳴条の戦い</td><td>牧野の戦い</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 桀と紂の話は、事実の記録というより<strong>「暴君ナラティブ」という語りの型</strong>。
+    なぜ同じ型になるかというと、<strong>新しい王朝が自分の正当性を説明するため</strong>に書かれたから。
+    「前の王は徳を失った → だから天が我々に替えた」という筋書きが必要で、
+    そのために前王は暴君でなければならない。これが次の<strong>天命思想</strong>に直結する。
+  </div>
+
+  <h2 id="s10">10. 商(殷) ― 湯・伊尹・盤庚・紂王 <span class="zh-inline">商朝：汤 · 伊尹 · 盘庚 · 纣王</span></h2>
+
+  <h3>湯 ― 建国者と干ばつの伝承</h3>
+  <p>
+    商の建国者が<strong>湯</strong>(とう / 成湯)。桀を鳴条で破って夏に取って代わりました。
+    伝承では建国後に<strong>何年も続く干ばつ</strong>に見舞われ、湯が自ら犠牲となって雨乞いをした、という話が残ります。
+    <strong>王とは天と人のあいだを取り持つ存在</strong>という古代の王権観が出ている逸話です。
+  </p>
+
+  <h3>伊尹 ― 同じ人物に二つの出自伝承</h3>
+  <p>
+    <strong>伊尹</strong>(いいん)は湯に登用された名宰相で、<strong>低い身分の出身</strong>とされます。
+    ここが史料批判の格好の教材で、<strong>出自の伝承が二系統ある</strong>。
+  </p>
+
+  <div class="pair">
+    <div class="card">
+      <div class="hd">「媵臣(ようしん)」伝承</div>
+      <span class="src">『史記』などの系統</span>
+      <strong>媵臣</strong>＝嫁入りに付き従う下級の従者。有莘氏の娘が湯に嫁ぐとき、その付き人として付いていき、
+      料理人として湯に近づいて意見を認められた、という筋。<strong>下から這い上がった実務家</strong>像。
+    </div>
+    <div class="card">
+      <div class="hd">「隠者」伝承</div>
+      <span class="src">『孟子』の系統</span>
+      野に隠れて耕していた賢者で、湯が何度も礼を尽くして招いてようやく出仕した、という筋。
+      <strong>招かれる側に徳がある</strong>という形で、儒家の理想に沿う。
+    </div>
+  </div>
+
+  <p>
+    そして<strong>清華簡</strong>(せいかかん / 清华简 ＝ 清華大学が所蔵する戦国時代の竹簡)に、
+    伊尹に関する篇が含まれており、<strong>この論争に新しい証拠が加わった</strong>というのが現在の状況です。
+    出土資料が文献の対立を裁く、という二重証拠法そのものの場面になっています。
+  </p>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 同じ人物の出自が二通りある理由は、<strong>語り手の立場が違う</strong>から。
+    実務の系統は「身分が低くても能力で登る」を語りたい。儒家は「君主が賢者を礼で招く」を語りたい。
+    <strong>どちらが本当かより、なぜこの形で語られたかを問う</strong> ― 層累説の応用。
+  </div>
+
+  <h3>盤庚 ― 都を殷へ遷す</h3>
+  <p>
+    商は何度も都を移していますが、<strong>盤庚</strong>(ばんこう)が<strong>殷</strong>(現在の安陽)へ遷都して以降、
+    王朝が滅びるまで都が動きませんでした。だから安陽の遺跡が<strong>殷墟</strong>(＝殷の廃墟)と呼ばれ、
+    <strong>王朝が「商」とも「殷」とも呼ばれる</strong>理由にもなっています。
+    考古学的に商が濃く残っているのは、この遷都以降の期間です。
+  </p>
+
+  <h3>甲骨文と紂王、そして牧野</h3>
+  <ul>
+    <li><strong>甲骨文</strong> ― 商王室の占いの記録。<strong>現存最古の体系的な漢字資料</strong>で、商の政治・軍事・祭祀・気象まで分かる</li>
+    <li><strong>紂王</strong> ― 商最後の王。桀と同じ型の暴君として描かれる(上の表を参照)</li>
+    <li><strong>牧野の戦い</strong> ― 周の武王が商を滅ぼした決戦。利簋の銘文がこの日の記録にあたる</li>
+  </ul>
+
+  <h2 id="s11">11. 西周 ― 共主と天命 <span class="zh-inline">西周：共主 · 天命</span></h2>
+
+  <h3>始祖から建国まで</h3>
+  <ul>
+    <li><strong>后稷</strong>(こうしょく) ― 周の始祖とされる人物。<strong>農業の神格</strong>を帯びており、
+      周が自らを「農を興した一族」と位置づけていたことを示す</li>
+    <li><strong>文王</strong> ― 徳を積んで諸侯の支持を集めた段階。まだ商を滅ぼしてはいない</li>
+    <li><strong>武王</strong> ― <strong>牧野の戦い</strong>で商を破り、周を建てた</li>
+  </ul>
+
+  <h3>共主 ― 「皇帝」ではない統治のかたち</h3>
+  <p>
+    西周の王は、後の皇帝のように全土を直接支配していたわけではありません。
+    <strong>共主</strong>(きょうしゅ)＝<strong>諸侯連合の盟主</strong>という形です。
+    一族や功臣を各地に封じ(封建)、彼らがそれぞれの土地を治め、周王はその上に立つ<strong>共通の主</strong>として
+    祭祀と権威の中心になる。琉璃河遺跡(燕)は、この仕組みが実際に運用されていた物証にあたります。
+  </p>
+
+  <h3>天命思想 ― 王朝交代を正当化する理論</h3>
+  <p>
+    西周が発明した、中国史全体に効き続ける考え方です。骨子は3つ。
+  </p>
+  <ol>
+    <li>天下を治める資格は<strong>天から与えられる</strong>(天命)</li>
+    <li>その資格の条件は血統ではなく<strong>徳</strong>である</li>
+    <li>徳を失えば<strong>天は命を他家へ移す</strong>(革命)</li>
+  </ol>
+  <p>
+    これが<strong>易姓革命</strong>(姓が易わり、命が革まる ＝ 王家が交代する)の理論です。
+    周にとっては「商を滅ぼしたのは反逆ではなく天の意志の執行だ」という説明になり、
+    同時に<strong>自分たちも徳を失えば取って代わられる</strong>という縛りにもなりました。
+  </p>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 天命思想は<strong>「暴君ナラティブ」の理論編</strong>。
+    桀・紂が暴君として描かれるのは、天命思想が正しく働いたことを示すために必要だから。
+    <strong>物語(桀・紂) → 理論(天命) → 制度(易姓革命)</strong>の順で押さえる。
+  </div>
+
+  <!-- ======================= 第4部 ======================= -->
+  <div class="part-open">
+    <div class="num">PART 4</div>
+    <h2>読み方 ― 伝承をどう解くか</h2>
+    <div class="zh">神话的层累 · 史料批判</div>
+  </div>
+
+  <h2 id="s12">12. 層累化の実例 ― 后羿と嫦娥 <span class="zh-inline">后羿 · 嫦娥</span></h2>
+
+  <h3>后羿 ― 史実の人物と神話の英雄が重なる</h3>
+  <p>
+    <strong>后羿</strong>(こうげい)は、層累のしくみを一番はっきり見せてくれる例です。
+    <strong>まったく性格の違う二つの羿が、後世に一人へ合流している</strong>。
+  </p>
+
+  <div class="strata">
+    <div class="ttl">后羿という人物の層</div>
+    <div class="layer"><span class="era">史実に近い層</span><strong>夏代の簒奪者</strong>。有窮氏の首領で、夏の王を追い出して政権を奪った(太康失国・后羿代夏)。政治史の人物。</div>
+    <div class="layer l2"><span class="era">神話の層</span><strong>太陽を射た英雄・羿</strong>。10個の太陽が同時に昇って地を焼いたとき、弓で9個を射落とした。自然を制する神話的な弓の名手。</div>
+    <div class="layer l3"><span class="era">後世の層</span>この二人が<strong>一人の「后羿」として重なる</strong>。さらに嫦娥の夫としての役割も加わる。</div>
+    <div class="foot">同じ名前だからといって同じ人物とは限らない。<strong>名前の一致が合流を招く</strong>のは伝承ではよくあること。</div>
+  </div>
+
+  <h3>嫦娥 ― 同じ話が時代ごとに書き換わる</h3>
+  <p>
+    月へ飛んだ<strong>嫦娥</strong>(じょうが)の話は、<strong>一つの話が数百年かけて変形していく過程</strong>が追える珍しい例です。
+    授業では戦国→漢→六朝という流れで示されました。
+  </p>
+
+  <div class="strata">
+    <div class="ttl">嫦娥の話の層</div>
+    <div class="layer"><span class="era">戦国</span>『帰蔵』の断片とされるものに、<strong>嫦娥(姮娥)が西王母の不死の薬を得て月へ行った</strong>という短い話が見える。夫はまだ出てこない。</div>
+    <div class="layer l2"><span class="era">漢</span>『淮南子』などで、<strong>羿が西王母からもらった薬を、妻の姮娥が盗んで飲み、月へ逃げた</strong>という筋が定着する。ここで<strong>「盗み」「裏切り」の要素</strong>が入る。なお漢の皇帝の名を避ける習慣(避諱)で<strong>姮娥 → 嫦娥</strong>へ表記が変わったとされる。</div>
+    <div class="layer l3"><span class="era">漢〜六朝</span>張衡『霊憲』などで、月に着いた嫦娥が<strong>ヒキガエル(蟾蜍)に姿を変えた</strong>とされる ― つまり<strong>罰を受ける話</strong>になっている。</div>
+    <div class="layer l4"><span class="era">六朝以降〜唐</span>罰の要素が薄れ、<strong>月に独り住む美しい仙女</strong>、望郷と孤独の物語へ。今の中秋節のイメージはこの段階のもの。</div>
+    <div class="foot">同じ登場人物が、<strong>裏切り者 → 罰を受けた者 → 美しく孤独な仙女</strong>へと評価ごと変わっていく。
+      「古い話ほど素朴で、後の話ほど整っている」という層累の典型。</div>
+  </div>
+
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 后羿は<strong>「別々の人物が一人に合流する」</strong>層累、
+    嫦娥は<strong>「一つの話の中身が書き換わる」</strong>層累。
+    方向が違う2パターンとして対で覚える。
+  </div>
+
+  <h2 id="s13">13. 春秋戦国への接続 ― 趙・陳・田氏代斉 <span class="zh-inline">三家分晋 · 田氏代齐</span></h2>
+
+  <h3>春秋と戦国の境目 ― 二つの「下剋上」</h3>
+  <p>
+    春秋から戦国への転換は、<strong>家臣が主君の国を乗っ取った二つの事件</strong>で語られます。
+  </p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:9em">事件</th><th style="width:6em">年</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><strong>三家分晋</strong></td><td>前403年</td><td>大国・晋が家臣の<strong>韓・魏・趙</strong>に分割され、周王がその三家を正式に諸侯と認めた。<strong>『資治通鑑』はこの年から書き起こされる</strong>ほど画期とされる。</td></tr>
+      <tr><td><strong>田氏代斉</strong></td><td>前386年</td><td>斉の実権を握っていた<strong>田氏</strong>が、旧来の君主家(姜姓)に代わって正式に斉の諸侯となった。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    この二つが並べて語られるのは、<strong>「周王が下剋上を追認した」</strong>という共通点があるからです。
+    天命思想の建前が実質的に機能しなくなり、力のある者が既成事実で地位を得る時代に入った ― その宣言になっています。
+  </p>
+
+  <h3>陳 ― 舜の子孫の国から、斉の乗っ取りへ</h3>
+  <p>
+    田氏はもともと<strong>陳</strong>の公族でした。陳は<strong>舜の子孫が封じられた国</strong>とされます。
+    これは<strong>二王三恪</strong>(におうさんかく)という制度によるもので、
+    <strong>新しい王朝が、前の王朝や聖王の子孫を残して祭祀を続けさせる</strong>仕組みです。
+    滅ぼした相手を根絶やしにせず、祭りを絶やさないことで自分の正統性を示す ― 天命思想と同じ発想の制度です。
+  </p>
+  <p>
+    その陳で内乱が起き、公子の一人が<strong>斉へ亡命</strong>して田氏を名乗る。
+    そこから数代かけて斉の実権を握り、最終的に君主の座そのものを取った ― これが田氏代斉です。
+    <strong>亡命者の家が数百年かけて一国を乗っ取る</strong>という、長い時間軸の話になっています。
+  </p>
+
+  <h3>趙 ― 嬴姓のもう一つの枝</h3>
+  <p>
+    趙と秦は<strong>同じ祖先(嬴姓)</strong>から分かれた一族です。ここは系図で押さえると分かりやすい。
+  </p>
+  <ul>
+    <li><strong>蜚廉</strong>(ひれん)・<strong>悪来</strong>(あくらい) ― <strong>商の紂王に仕えた重臣</strong>。つまり嬴姓は、周に滅ぼされた側の家臣筋から出発している</li>
+    <li>そこから系統が分岐し、一方が<strong>秦</strong>に、もう一方が<strong>趙</strong>になる</li>
+    <li><strong>造父</strong>(ぞうほ) ― 馬を御する名手として周王に仕え、<strong>趙城</strong>を与えられた。これが<strong>「趙」という氏の由来</strong></li>
+  </ul>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 秦と趙が同じ嬴姓だという事実は、
+    始皇帝が<strong>「趙政」</strong>と呼ばれることの説明にもなる。
+    <strong>最後に趙を滅ぼしたのは、趙と同じ祖先を持つ家だった</strong>ということ。
+  </div>
+
+  <h3>趙の最期</h3>
+  <ul>
+    <li><strong>幽繆王遷</strong>(ゆうびゅうおう せん) ― 趙の最後の王。名将<strong>李牧</strong>が秦を防いでいたが、
+      <strong>郭開</strong>の讒言(ざんげん ＝ 事実でない告げ口)を信じて李牧を誅殺してしまい、まもなく秦に都を落とされた</li>
+    <li><strong>代王嘉</strong>(だいおう か) ― 王族の嘉が北の<strong>代</strong>へ逃れて抵抗を続け、
+      <strong>前222年</strong>に滅ぼされた。趙の完全な終わり</li>
+  </ul>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 趙が滅んだ直接の原因は軍事力ではなく<strong>讒言による名将の粛清</strong>。
+    <strong>外から破られる前に、内側から防衛能力を壊した</strong>という型。
+    「暴君ナラティブ」と同じく、滅亡には語りの型があることに注意。
+  </div>
+
+  <h2 id="s14">14. 司馬遷と『史記』の信頼性 <span class="zh-inline">司马迁 · 《史记》的可信度</span></h2>
+
+  <h3>司馬遷の家系 ― 記録する家</h3>
+  <ul>
+    <li><strong>重黎</strong>(ちょうれい) ― 遠祖とされる。天文・暦を司る職能の家系だったと位置づけられる</li>
+    <li><strong>司馬錯</strong>(しばさく) ― 戦国期、秦の将軍。蜀を攻めるべきだと主張し実行した人物</li>
+    <li><strong>司馬談</strong>(しばたん) ― 父。漢の太史令(記録と天文を司る官)。「<strong>論六家要旨</strong>」で
+      陰陽・儒・墨・名・法・道の六家を比較評価した ― <strong>思想を分類して論じる</strong>という発想の先駆け</li>
+    <li><strong>司馬遷</strong> ― 父の志を継いで『史記』を完成させた</li>
+  </ul>
+
+  <h3>どうやって世に残ったか</h3>
+  <p>
+    『史記』は書かれてすぐ広まったわけではありません。
+    司馬遷の<strong>娘が楊敞に嫁ぎ</strong>、その子(司馬遷の<strong>外孫</strong>)である<strong>楊惲</strong>(ようおん)が
+    世に広めた、と伝えられます。<strong>本が残るかどうかは、内容の良さだけでなく、
+    それを広める人がいたかどうかで決まる</strong> ― これも史料を考えるうえで大事な視点です。
+  </p>
+
+  <h3>信頼性は一律ではない ― 時代ごとに区別する</h3>
+  <p>
+    この授業で最も重要な結論の一つがこれです。<strong>『史記』は全体として信用できる/できない、という評価をしない</strong>。
+    <strong>扱う時代ごとに確度が違う</strong>ので、分けて考えます。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:10em">『史記』の対象時代</th><th style="width:11em">使える証拠</th><th>確かさ</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>戦国末〜前漢</strong><br><span class="zh-inline">司馬遷に近い時代</span></td>
+        <td>同時代の記録・証言・公文書、本人の見聞</td>
+        <td><strong>高い</strong>。自分で調べられる範囲</td>
+      </tr>
+      <tr>
+        <td><strong>西周〜春秋</strong></td>
+        <td>伝世文献＋<strong>金文</strong>(利簋・何尊など)</td>
+        <td><strong>おおむね裏づけあり</strong>。細部は要検討</td>
+      </tr>
+      <tr>
+        <td><strong>商(殷本紀)</strong></td>
+        <td>伝世文献＋<strong>甲骨文</strong></td>
+        <td><strong>王の系譜が裏づけられた</strong>。二重証拠法の成功例</td>
+      </tr>
+      <tr>
+        <td><strong>夏</strong></td>
+        <td>伝世文献＋<strong>考古学(二里頭)</strong>。同時代文字はまだ無い</td>
+        <td><strong>有力な候補はあるが未確定</strong></td>
+      </tr>
+      <tr>
+        <td><strong>三皇五帝</strong></td>
+        <td>伝承のみ</td>
+        <td><strong>伝承の域</strong>。層累説の対象そのもの</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <strong>この授業全体の結論:</strong> 古代史は「信じる/疑う」で決めない。
+    <strong>どの時代を、どの種類の証拠で、どこまで言えるか</strong>を毎回はっきりさせる。
+    その物差しが<strong>二重証拠法</strong>であり、物差しを当てる作業が<strong>発掘</strong>。
+    そして、証拠が届かない領域については「分からない」と言うかわりに、
+    <strong>「その話がいつ作られたか」を問う</strong>(層累説)。この三点セットが授業の芯。
+  </div>
+
+  <!-- ======================= 用語集 ======================= -->
+  <h2 id="gloss">15. 用語集(中日対訳) <span class="zh-inline">术语表</span></h2>
+  <dl class="glossary">
+    <dt>层累地造成的中国古史 ― 層累説</dt>
+    <dd>顧頡剛の主張。古代史は時代が下るにつれて後から積み重ねられ、より古い話として付け足されていく。新しい文献ほど古い時代の話を持っている、という逆転現象が根拠。</dd>
+
+    <dt>疑古派 ― 疑古派</dt>
+    <dd>1920年代、『古史辨』に集った学者たち。伝世文献の記述を無条件に信じることをやめた。行き過ぎて「東周以前に史なし」といった極論も生んだ。</dd>
+
+    <dt>二重证据法 ― 二重証拠法</dt>
+    <dd>王国維の手法。紙上之材料(伝世文献)と地下之新材料(甲骨文・金文などの出土資料)を突き合わせる。出どころが独立した2種類の証拠が一致して初めて史実とみなす。</dd>
+
+    <dt>走出疑古时代 ― 疑古の時代を出る</dt>
+    <dd>李学勤が1992年に出した提言。疑うだけの段階から、考古学の成果で文献を再評価する段階(釈古)へ進もうという主張。</dd>
+
+    <dt>夏商周断代工程 ― 夏商周断代プロジェクト</dt>
+    <dd>1996〜2000年の国家プロジェクト。炭素14年代測定・天文計算・文献・考古層位から夏商周の年表を作った。武王克商＝前1046年などの数字を出したが、確定版ではなく有力案。</dd>
+
+    <dt>中华文明探源工程 ― 中華文明探源プロジェクト</dt>
+    <dd>2001年以降の国家プロジェクト。文明の起源を追う。良渚・陶寺・石峁・二里頭が主な対象。「古国時代→王朝時代」という時代区分もここから。</dd>
+
+    <dt>碳十四测年 ― 炭素14年代測定</dt>
+    <dd>生き物の体に取り込まれた放射性炭素が一定の速さで減ることを利用し、有機物の年代を逆算する方法。文献に頼らずに年代を出せるのが強み。</dd>
+
+    <dt>仰韶文化 ― 仰韶文化</dt>
+    <dd>アンダーソンが1921年に河南省仰韶村で確認した新石器時代の文化。彩文土器(彩陶)が特徴。中国で発掘によって定義された最初の先史文化。</dd>
+
+    <dt>龙骨 ― 竜骨</dt>
+    <dd>漢方薬として売られていた「竜の骨」。実際は化石化した哺乳類の骨や古代の亀甲・獣骨。甲骨文が刻まれたものが薬として砕かれていた。</dd>
+
+    <dt>甲骨文 ― 甲骨文</dt>
+    <dd>亀の甲羅や獣骨に刻まれた商王室の占いの記録(卜辞)。現存最古の体系的な漢字資料で、商王の系譜を裏づけた。</dd>
+
+    <dt>殷墟 ― 殷墟</dt>
+    <dd>河南省安陽にある商後期の都の遺跡。盤庚の遷都以降、滅亡まで都だった。1928年から発掘が始まり、甲骨・婦好墓・車馬坑などが出た。</dd>
+
+    <dt>二里头遗址 ― 二里頭遺跡</dt>
+    <dd>河南省偃師の遺跡。宮殿基壇・計画道路・青銅工房を持ち、夏王朝の最有力候補とされる。ただし「夏」と記した同時代文字は未出土。</dd>
+
+    <dt>良渚 ― 良渚文明</dt>
+    <dd>長江下流域の新石器文化。巨大な城址・水利施設・玉琮。黄河一元論を崩し、「中華文明5000年」の根拠として重視される。</dd>
+
+    <dt>石峁遗址 ― 石峁遺跡</dt>
+    <dd>陝西省神木の石造城壁を持つ大型都市遺跡。中原の外にも同格の政治体があったことを示す。</dd>
+
+    <dt>琉璃河遗址 ― 琉璃河遺跡</dt>
+    <dd>北京郊外にある西周初期の燕国の都の遺跡。銘文入り青銅器が出土し、周の封建が実際に行われたことを裏づける。</dd>
+
+    <dt>金文 ― 金文</dt>
+    <dd>青銅器に鋳込まれた銘文。作られた当時の一次資料で、後世の書き換えが入らない。</dd>
+
+    <dt>利簋 ― 利簋</dt>
+    <dd>西周初期の青銅器。武王が商を討った日(甲子の日)の記録を刻む。天文計算と合わせて周の建国年を絞る決め手になった。</dd>
+
+    <dt>何尊 ― 何尊</dt>
+    <dd>西周初期の青銅器。銘文「宅茲中國」が「中国」という語の現存最古の用例。当時の意味は「中央の地域・都のあるところ」。</dd>
+
+    <dt>大禹治水 ― 大禹の治水</dt>
+    <dd>父・鯀が「塞ぐ」方式で失敗し、禹が「導く」(疏導)方式へ転換して13年かけて治めたという伝承。広域の大工事を動かせる権力の誕生を物語る。</dd>
+
+    <dt>禅让 / 世袭 ― 禅譲 / 世襲</dt>
+    <dd>禅譲は有徳の他人に位を譲ること、世襲は親から子へ継ぐこと。禹の子・啓の代で世襲に転換したとされ、これが「王朝」の始まりとされる。</dd>
+
+    <dt>媵臣 ― 媵臣(ようしん)</dt>
+    <dd>嫁入りに付き従う下級の従者。『史記』系統の伊尹伝承では、伊尹はこの立場から湯に近づいたとされる。『孟子』系統の「隠者」伝承と対立する。</dd>
+
+    <dt>清华简 ― 清華簡</dt>
+    <dd>清華大学が所蔵する戦国時代の竹簡。伊尹に関する篇を含み、伝世文献の対立に新しい証拠を与えた。</dd>
+
+    <dt>共主 ― 共主</dt>
+    <dd>諸侯連合の盟主という統治形態。西周王は全土を直接支配せず、封建した諸侯の上に立つ共通の主として祭祀と権威の中心になった。</dd>
+
+    <dt>天命 / 易姓革命 ― 天命 / 易姓革命</dt>
+    <dd>天下を治める資格は天から与えられ、その条件は徳であり、徳を失えば天は他家へ命を移す、という思想。王朝交代を正当化する理論であり、自分自身への縛りにもなる。</dd>
+
+    <dt>二王三恪 ― 二王三恪</dt>
+    <dd>新王朝が前王朝や聖王の子孫を残し、祭祀を続けさせる制度。陳は舜の子孫が封じられた国とされる。滅ぼした相手の祭りを絶やさないことで正統性を示す。</dd>
+
+    <dt>三家分晋 ― 三家分晋(前403年)</dt>
+    <dd>晋が家臣の韓・魏・趙に分割され、周王が三家を諸侯と認めた事件。春秋から戦国への転換点。</dd>
+
+    <dt>田氏代齐 ― 田氏代斉(前386年)</dt>
+    <dd>陳から斉へ亡命した田氏が、旧君主家に代わって正式に斉の諸侯となった事件。三家分晋と並ぶ転換点。</dd>
+
+    <dt>嬴姓 ― 嬴姓(えいせい)</dt>
+    <dd>秦と趙の共通の姓。商の紂王に仕えた蜚廉・悪来の系統から分岐した。造父が趙城を与えられたことが「趙」氏の由来。</dd>
+
+    <dt>论六家要旨 ― 論六家要旨</dt>
+    <dd>司馬談による、陰陽・儒・墨・名・法・道の六家の比較評価。思想を分類して論じる発想の先駆け。</dd>
+  </dl>
+
+  <div class="note-gap">
+    このノートは授業で扱った内容を、方法(第1部)→現場(第2部)→王朝(第3部)→読み方(第4部)の順に並べ替えてまとめたものです。
+    年代のうち<strong>前1046年・夏商周断代工程の数字は「有力案」</strong>であり、研究者によって異論があります。
+    伊尹の出自、王懿栄の発見の経緯、嫦娥説話の各段階など、<strong>伝承としての性格が強い部分は「〜とされる」</strong>と書き分けました。
+    スライド写真や配布資料から補足すべき箇所があれば追記してください。
+  </div>
+
+  <div class="backlink"><a href="index.html">← 授業ノート一覧へ</a></div>
+
+</div>
+</body>
+</html>
