@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周はどこから来たか 授業ノート</title>
+<style>
+/* Hallmark · macrostructure: Long Document · genre: editorial · tone: 学術・落ち着き · anchor hue: 墨(charcoal)+朱(vermilion) */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+/* 配色・部品は同サイトの 2026-09-22.html と共通（_共通デザイン/DESIGN-SYSTEM.md 準拠） */
+
+:root {
+  --brand:#33312b; --brand-strong:#1b1a16; --brand-soft:#f2efe6; --accent:#a8342a;
+  --ink:#1c1b17; --ink-soft:#43413a; --muted:#7b766a;
+  --bg:#ffffff; --bg-subtle:#f6f3ec; --surface:#ffffff;
+  --line:#e2ddd0; --line-soft:#eeebe2;
+  --font-sans:"Inter","Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-serif:"Charter","Georgia","Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;
+  --fs-xs:.75rem; --fs-sm:.875rem; --fs-base:1rem; --fs-lg:1.25rem;
+  --leading:1.85;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+  --radius-sm:8px; --radius:14px; --radius-full:999px;
+  --shadow:0 2px 8px rgba(28,27,23,.06),0 1px 2px rgba(28,27,23,.04);
+  --shadow-lg:0 12px 32px rgba(28,27,23,.10);
+  --measure:720px;
+}
+
+html,body{overflow-x:clip;}
+body{font-family:var(--font-serif);font-size:11.5pt;line-height:var(--leading);color:var(--ink);background:var(--bg-subtle);margin:0;}
+.page{max-width:760px;margin:32px auto;background:var(--bg);padding:64px 72px;box-shadow:var(--shadow-lg);border-radius:4px;}
+
+.report-head{border-bottom:3px solid var(--brand);padding-bottom:var(--sp-4);margin-bottom:var(--sp-7);}
+.report-head .eyebrow{font-family:var(--font-sans);font-size:var(--fs-sm);letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:var(--sp-2);}
+.report-head h1{font-family:var(--font-sans);font-size:24pt;line-height:1.3;margin:0 0 var(--sp-2);overflow-wrap:anywhere;min-width:0;}
+.report-head .sub{font-family:var(--font-sans);font-size:13pt;color:var(--ink-soft);font-weight:400;margin:0 0 var(--sp-3);}
+.report-head .meta{font-family:var(--font-sans);color:var(--muted);font-size:var(--fs-sm);}
+
+h1,h2,h3,h4{font-family:var(--font-sans);line-height:1.35;font-style:normal;overflow-wrap:anywhere;min-width:0;}
+h2{font-size:15.5pt;margin:1.8em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--line);color:var(--brand-strong);}
+h3{font-size:12.5pt;color:var(--ink-soft);margin:1.5em 0 .4em;}
+h4{font-size:11pt;color:var(--brand-strong);margin:1.2em 0 .3em;}
+p{margin:0 0 1em;text-align:justify;}
+.lead{font-size:12.5pt;color:var(--ink-soft);font-family:var(--font-sans);text-align:left;line-height:1.8;}
+ul,ol{padding-left:1.4em;margin:0 0 1em;}
+li{margin:.4em 0;}
+strong{color:var(--brand-strong);}
+
+blockquote{margin:1em 0;padding:.7em 1.2em;border-left:3px solid var(--brand);background:var(--brand-soft);color:var(--ink-soft);border-radius:0 6px 6px 0;font-family:var(--font-sans);font-size:var(--fs-sm);line-height:1.75;}
+blockquote cite{display:block;margin-top:.5em;color:var(--muted);font-style:normal;font-size:var(--fs-xs);}
+.callout{font-family:var(--font-sans);font-size:var(--fs-sm);border-left:4px solid var(--accent);background:#fbf1ee;padding:12px 16px;border-radius:0 8px 8px 0;margin:1.2em 0;color:var(--ink-soft);line-height:1.75;}
+.callout strong{color:var(--accent);}
+
+table{border-collapse:collapse;width:100%;font-family:var(--font-sans);font-size:9.8pt;margin:1.2em 0;}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65;}
+thead th{background:var(--bg-subtle);border-bottom:2px solid var(--line);color:var(--brand-strong);}
+.table-wrap{overflow-x:auto;}
+
+.toc{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--bg-subtle);border-radius:var(--radius-sm);padding:var(--sp-5) var(--sp-6);margin:0 0 var(--sp-7);}
+.toc div.ttl{font-weight:700;color:var(--brand-strong);margin-bottom:var(--sp-2);letter-spacing:.04em;}
+.toc ol{margin:0 0 .6em;padding-left:1.3em;}
+.toc li{margin:.25em 0;}
+.toc .part-label{font-size:var(--fs-xs);letter-spacing:.06em;color:var(--accent);font-weight:700;margin-top:.9em;}
+.toc a{color:var(--ink-soft);text-decoration:none;}
+.toc a:hover{color:var(--accent);text-decoration:underline;}
+.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px;}
+
+.part-open{margin:var(--sp-8) 0 var(--sp-5);padding:var(--sp-5) 0 0;border-top:3px solid var(--brand);}
+.part-open .num{font-family:var(--font-sans);font-size:var(--fs-xs);letter-spacing:.12em;color:var(--accent);font-weight:700;}
+.part-open h2{border:0;margin:.2em 0 .3em;padding:0;font-size:19pt;color:var(--brand-strong);}
+.part-open .zh{font-family:var(--font-sans);color:var(--muted);font-size:var(--fs-sm);}
+.zh-inline{font-family:var(--font-sans);color:var(--muted);font-size:.86em;font-weight:400;}
+
+.goals{font-family:var(--font-sans);font-size:var(--fs-sm);background:var(--brand-soft);border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-5);margin:0 0 var(--sp-6);color:var(--ink-soft);line-height:1.75;}
+.goals .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:.3em;}
+.goals ul{margin:0;padding-left:1.2em;}
+
+.timeline{font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.4em 0;border-left:2px solid var(--line);padding-left:var(--sp-5);}
+.timeline .row{position:relative;margin:0 0 var(--sp-5);}
+.timeline .row::before{content:"";position:absolute;left:calc(-1 * var(--sp-5) - 5px);top:.55em;width:8px;height:8px;border-radius:var(--radius-full);background:var(--accent);}
+.timeline .yr{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+.timeline .what{color:var(--brand-strong);font-weight:700;margin-top:1px;}
+.timeline .desc{color:var(--ink-soft);margin-top:2px;line-height:1.7;}
+
+.strata{font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.3em 0;}
+.strata .ttl{font-weight:700;color:var(--brand-strong);margin-bottom:var(--sp-3);}
+.strata .layer{border-left:3px solid var(--line);padding:8px 0 8px 14px;margin:0 0 6px;color:var(--ink-soft);line-height:1.7;}
+.strata .layer .era{display:block;font-size:var(--fs-xs);letter-spacing:.06em;color:var(--muted);font-weight:700;}
+.strata .layer.l2{margin-left:14px;border-left-color:#cfc6b2;}
+.strata .layer.l3{margin-left:28px;border-left-color:#bda98f;}
+.strata .layer.l4{margin-left:42px;border-left-color:var(--accent);}
+.strata .foot{color:var(--muted);font-size:var(--fs-xs);margin-top:var(--sp-3);line-height:1.7;}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4);font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.2em 0;}
+.pair .card{background:var(--bg-subtle);border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-5);line-height:1.7;color:var(--ink-soft);}
+.pair .card .hd{font-weight:700;color:var(--brand-strong);margin-bottom:.3em;}
+.pair .card .src{display:block;font-size:var(--fs-xs);color:var(--muted);margin-bottom:.5em;}
+
+/* ==== この回で足した部品 ==== */
+/* 『詩経』の引用 */
+.verse{margin:1.1em 0;padding:.2em 0 .2em 18px;border-left:2px solid var(--accent);color:var(--ink-soft);font-size:10.8pt;line-height:1.9;}
+.verse .src{display:block;font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--muted);margin-top:.5em;}
+/* 祖先のつながり */
+.chain{font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.4em 0;}
+.chain .node{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:var(--sp-4);padding:9px 0;border-bottom:1px solid var(--line-soft);align-items:baseline;}
+.chain .node:last-child{border-bottom:0;}
+.chain .who{font-weight:700;color:var(--brand-strong);}
+.chain .who .zh{display:block;font-weight:400;color:var(--muted);font-size:var(--fs-xs);}
+.chain .what{color:var(--ink-soft);line-height:1.7;}
+.chain .node.hi .who{color:var(--accent);}
+/* 身分のピラミッド */
+.pyramid{font-family:var(--font-sans);font-size:var(--fs-sm);margin:1.4em 0;}
+.pyramid .tier{background:var(--brand-soft);border:1px solid var(--line);border-radius:4px;margin:0 auto 5px;padding:8px 12px;text-align:center;color:var(--ink-soft);}
+.pyramid .tier b{color:var(--brand-strong);}
+.pyramid .t1{width:34%;background:#f0e4e1;border-color:#e3c9c4;}
+.pyramid .t2{width:50%;}
+.pyramid .t3{width:64%;}
+.pyramid .t4{width:78%;}
+.pyramid .t5{width:90%;background:var(--bg-subtle);}
+.pyramid .t6{width:100%;background:var(--bg-subtle);}
+.pyramid .cap{color:var(--muted);font-size:var(--fs-xs);margin-top:var(--sp-3);line-height:1.7;text-align:left;}
+
+.glossary dt{font-family:var(--font-sans);font-weight:700;color:var(--brand-strong);margin-top:1em;font-size:10.5pt;}
+.glossary dd{margin:.2em 0 0;}
+
+.note-gap{font-family:var(--font-sans);font-size:var(--fs-xs);color:var(--muted);border-left:3px solid var(--line);padding:.5em 0 .5em 12px;margin:var(--sp-7) 0 0;line-height:1.75;}
+.backlink{font-family:var(--font-sans);font-size:var(--fs-sm);margin-top:var(--sp-6);}
+.backlink a{color:var(--accent);text-decoration:none;}
+.backlink a:hover{text-decoration:underline;}
+.backlink a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+@page{size:A4;margin:20mm;}
+@media print{
+  body{background:#fff;}
+  .page{box-shadow:none;margin:0;max-width:100%;padding:0;border-radius:0;}
+  h2,h3{break-after:avoid;}
+  table,blockquote,.strata,.timeline,.pair,.verse,.pyramid,.chain{break-inside:avoid;}
+  .backlink{display:none;}
+}
+@media (max-width:640px){
+  .pair{grid-template-columns:minmax(0,1fr);}
+  .chain .node{grid-template-columns:minmax(0,1fr);gap:2px;}
+  .pyramid .t1{width:56%;} .pyramid .t2{width:68%;} .pyramid .t3{width:78%;} .pyramid .t4{width:88%;} .pyramid .t5{width:96%;}
+}
+@media (max-width:480px){
+  .page{padding:32px 20px;margin:0;box-shadow:none;}
+  .report-head h1{font-size:19pt;}
+  .report-head .sub{font-size:11.5pt;}
+  .part-open h2{font-size:16pt;}
+  .strata .layer.l2{margin-left:8px;}
+  .strata .layer.l3{margin-left:16px;}
+  .strata .layer.l4{margin-left:24px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="report-head">
+    <div class="eyebrow">中国古代史 ・ 授業ノート</div>
+    <h1>周はどこから来て、どうやって天下の仕組みを作ったか</h1>
+    <div class="sub">后稷の伝説から、宗法制・分封制・井田制まで</div>
+    <div class="meta">2026年9月22日の授業(10:12〜11:54) ・ スライド写真46枚から起こしたもの</div>
+  </header>
+
+  <p class="lead">
+    この回は<strong>周一本</strong>でした。話の順番がそのまま論点になっていて、
+    前半は「<strong>周は自分たちの始まりをどう語ったか</strong>」(『詩経』を史料として読む)、
+    後半は「<strong>周は天下をどう組み立てたか</strong>」(宗法制・分封制・井田制)です。
+    その2つをつなぐのが、武王の<strong>牧野の戦い</strong>と、弟の<strong>周公</strong>が作った礼の体系。
+    そして要所要所で<strong>青銅器の銘文</strong>(利簋・宜侯夨簋・何尊・大盂鼎)が出てきて、
+    <strong>文献で語られていることが、当時の実物でも確かめられる</strong>という形になっていました。
+    前回の<a href="2026-09-22.html">方法論の回</a>でやった二重証拠法が、そのまま実演されている回だと思って読むと筋が通ります。
+  </p>
+
+  <nav class="toc">
+    <div class="ttl">目次</div>
+    <div class="part-label">第1部 ・ 周のはじまり ― 『詩経』が語る三人の祖先</div>
+    <ol>
+      <li><a href="#s1">后稷 ― 足跡を踏んで生まれた農の祖</a></li>
+      <li><a href="#s2">公劉 ― 豳へ移り、国のかたちを作る</a></li>
+      <li><a href="#s3">古公亶父 ― 岐山のふもと、周原へ</a></li>
+      <li><a href="#s4">「七月」― 一年の暮らしがまるごと入った詩</a></li>
+    </ol>
+    <div class="part-label">第2部 ・ 名前の読み方と、建国</div>
+    <ol start="5">
+      <li><a href="#s5">周文王 ― 姓・氏・名・諡の4点セット</a></li>
+      <li><a href="#s6">周武王と牧野の戦い ― 牧誓の4つの罪状</a></li>
+      <li><a href="#s7">利簋 ― 銘文と『史記』が同じ日を指す</a></li>
+      <li><a href="#s8">西周と東周 ― 名前は後からつけられた</a></li>
+    </ol>
+    <div class="part-label">第3部 ・ 周公と礼の体系</div>
+    <ol start="9">
+      <li><a href="#s9">周公 ― 礼を作った人</a></li>
+      <li><a href="#s10">『論語』に出てくる周公と周</a></li>
+    </ol>
+    <div class="part-label">第4部 ・ 西周の政治と社会の仕組み</div>
+    <ol start="11">
+      <li><a href="#s11">宗法制 ― 嫡長子が継ぐ</a></li>
+      <li><a href="#s12">分封制と等級制 ― 天子から奴隷まで</a></li>
+      <li><a href="#s13">宜侯夨簋 ― 封建の現場の記録</a></li>
+      <li><a href="#s14">井田制 ― 「井」の字のかたちの土地</a></li>
+      <li><a href="#s15">泰伯と仲雍 ― 譲って南へ去った二人</a></li>
+      <li><a href="#s16">何尊と大盂鼎 ― 「中国」と「天命」の実物</a></li>
+      <li><a href="#gloss">用語集(中日対訳)</a></li>
+    </ol>
+  </nav>
+
+  <!-- ======================= 第1部 ======================= -->
+  <div class="part-open">
+    <div class="num">PART 1</div>
+    <h2>周のはじまり ― 『詩経』が語る三人の祖先</h2>
+    <div class="zh">后稷 · 公刘 · 古公亶父</div>
+  </div>
+
+  <div class="goals">
+    <div class="ttl">この部で押さえること</div>
+    <ul>
+      <li>周の起源は<strong>『詩経』大雅</strong>の詩として伝わっている ― つまり<strong>史書ではなく歌</strong>が一次的な史料</li>
+      <li>三人の祖先は、それぞれ<strong>「農」「定住」「移住」</strong>という別々の役割を担わされている</li>
+      <li>詩を「事実の記録」ではなく「<strong>周が自分をどう語ったか</strong>」として読む</li>
+    </ul>
+  </div>
+
+  <div class="chain">
+    <div class="node">
+      <div class="who">后稷<span class="zh">Hou Ji</span></div>
+      <div class="what">始祖。姜嫄(きょうげん)が神の足跡を踏んで身ごもった子。<strong>農業を始めた人</strong>として語られる</div>
+    </div>
+    <div class="node">
+      <div class="who">公劉<span class="zh">Gong Liu</span></div>
+      <div class="what">一族を率いて<strong>豳(ひん)</strong>に移り、土地を測って田を区切り、蔵を作り、軍を整えた。<strong>国のかたちを作った人</strong></div>
+    </div>
+    <div class="node">
+      <div class="who">古公亶父<span class="zh">Gu Gong Dan Fu</span></div>
+      <div class="what">豳から<strong>岐山のふもと(周原)</strong>へ移る。商を意識して力を蓄えた<strong>政治家</strong>として描かれる</div>
+    </div>
+    <div class="node">
+      <div class="who">季歴<span class="zh">Ji Li</span></div>
+      <div class="what">古公亶父の三男。兄2人が身を引いたため後を継ぐ</div>
+    </div>
+    <div class="node hi">
+      <div class="who">文王(昌)<span class="zh">King Wen</span></div>
+      <div class="what">季歴の子。徳を積んで諸侯の支持を集める。<strong>天命を受けた</strong>とされる</div>
+    </div>
+    <div class="node hi">
+      <div class="who">武王<span class="zh">King Wu</span></div>
+      <div class="what">牧野の戦いで商を滅ぼし、周を建てる</div>
+    </div>
+  </div>
+
+  <h2 id="s1">1. 后稷 ― 足跡を踏んで生まれた農の祖 <span class="zh-inline">后稷</span></h2>
+  <p>
+    授業では『詩経』大雅「<strong>生民</strong>」が英訳で示されました。内容は次のような流れです。
+  </p>
+
+  <div class="verse">
+    我らの民が最初に生まれたのは、<strong>姜嫄</strong>(Jiang Yuan)から。<br>
+    どうやって生んだのか。清らかな供え物をささげ、子のないことを取り除いてもらおうとした。<br>
+    そして<strong>神の足の親指の跡を踏み</strong>、心を動かされた。<br>
+    身ごもり、静かに暮らし、男の子を生んで育てた。<br>
+    それが<strong>后稷</strong>である。
+    <span class="src">『詩経』大雅「生民」より(スライドは James Legge の英訳)</span>
+  </div>
+
+  <h3>捨てられても死なない子</h3>
+  <p>
+    続く一節がこの詩の山場で、<strong>生まれた子が三度捨てられる</strong>という話です。
+  </p>
+  <div class="verse">
+    狭い路地に置かれると、<strong>羊や牛が守った</strong>。<br>
+    広い林に置かれると、<strong>木こりに拾われた</strong>。<br>
+    冷たい氷の上に置かれると、<strong>鳥が翼でおおって支えた</strong>。<br>
+    鳥が去ると后稷は泣き、その声は長く大きく、道いっぱいに響いた。
+    <span class="src">同「生民」</span>
+  </div>
+  <p>
+    そして成長すると、はいはいができるころには堂々として賢く、自分で食べられるようになると
+    <strong>すぐ豆を植え始めた</strong>。豆は茂り、稲は美しく伸び、麻と麦は強く育ち、瓢箪はたわわに実った ―
+    と続きます。<strong>生まれつき農業の人</strong>だった、という語り方です。
+  </p>
+  <div class="callout">
+    <strong>史料としてどう読むか:</strong> 「捨てられたが助かった」は<strong>建国者伝説の世界共通の型</strong>。
+    重要なのは后稷の場合、助けたのが<strong>家畜・木こり・鳥</strong>という
+    <strong>農耕生活そのもの</strong>だという点。周は自分たちの起源を
+    <strong>「戦い」ではなく「農」</strong>に置いた。これは商(占いと祭祀の王朝)との対比になる。
+  </div>
+
+  <h2 id="s2">2. 公劉 ― 豳へ移り、国のかたちを作る <span class="zh-inline">公刘</span></h2>
+  <p>
+    『詩経』大雅「<strong>公劉</strong>」は、全段が「<strong>篤(あつ)き公劉</strong>」(Of generous devotion to the people was duke Liu)で始まる、
+    繰り返しの構造を持つ詩です。授業では5枚のスライドに分けて出てきました。読むと、
+    <strong>やっていることが全部「国づくりの実務」</strong>だと分かります。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:9em">段</th><th>公劉がしたこと</th><th style="width:9em">これは何の作業か</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>出発の準備</td>
+        <td>国を田に区切り、収穫を野と蔵に積み、干し肉と穀物を袋に詰めた。弓矢・盾・矛・大小の斧を揃えて<strong>行軍を始めた</strong></td>
+        <td>兵站と武装</td>
+      </tr>
+      <tr>
+        <td>土地を見る</td>
+        <td>平野を見渡し、人が多いのを見て、みなに<strong>考えを告げた</strong>。丘に登り、また平地に降りた。腰には玉と剣</td>
+        <td>調査と合意形成</td>
+      </tr>
+      <tr>
+        <td>場所を決める</td>
+        <td>百の泉のある所へ行き、広い平野を見た。南の尾根に登り、大きな高台を見つけた ―
+          <strong>住む場所があり、よそ者のための小屋も建てられる</strong>。ここで考えを述べ、相談に入った</td>
+        <td>立地の決定</td>
+      </tr>
+      <tr>
+        <td>秩序を作る</td>
+        <td>高台に落ち着くと、<strong>官人たちを位の順に並ばせ</strong>、敷物と脇息を用意し、
+          豚を捕り、瓢箪に酒を注いで飲食をふるまった。こうして<strong>君主として認められ、敬われた</strong></td>
+        <td>君臣関係の成立</td>
+      </tr>
+      <tr>
+        <td>測り、定める</td>
+        <td>影で方角を定め、尾根に登って日向と日陰、川と泉を調べた。<strong>軍は三つの部隊</strong>。
+          湿地と平地を測り、<strong>共同耕作の仕組みで税を定めた</strong>。こうして<strong>豳(Bin)は本当に大きくなった</strong></td>
+        <td>測量・軍制・税制</td>
+      </tr>
+      <tr>
+        <td>広がる</td>
+        <td>渭水を舟で渡り、砥石と鉄を集めた。境界が定まると人は増え、
+          皇(こう)の谷の両側を占め、過(か)の谷へ押し上がり、さらに渭水の向こうへ進んだ</td>
+        <td>資源確保と拡張</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 「公劉」は<strong>建国の作業マニュアル</strong>として読める。
+    <strong>兵站 → 調査 → 立地決定 → 君臣秩序 → 測量・軍制・税制 → 拡張</strong>の順。
+    「影で方角を定める」「共同耕作で税を定める」は、後の<strong>井田制</strong>(第14節)の原型として押さえる。
+  </div>
+
+  <h2 id="s3">3. 古公亶父 ― 岐山のふもと、周原へ <span class="zh-inline">古公亶父</span></h2>
+  <p>
+    公劉から数代のち、<strong>古公亶父</strong>が豳を離れ、<strong>岐山のふもと</strong>へ一族を移します。
+    授業では<strong>先周文化遺跡の分布図</strong>が出て、遷都の経路が矢印で示されていました。
+    <strong>豳(彬県のあたり) → 岐邑(岐山・扶風のあたり) → 鎬(西安のあたり)</strong>という流れで、
+    赤い三角が先周文化の遺跡、四角が周の都邑です。<strong>渭水流域を東へ下っていく</strong>のが一目で分かる地図でした。
+  </p>
+  <p>
+    移った先が<strong>周原</strong>(Zhou Yuan)です。岐山の南に広がる台地で、
+    のちに西周の甲骨や大量の青銅器が出る、<strong>周の本拠地</strong>にあたります。
+    スライドには周原の景観写真と、<strong>石碑と発掘現場</strong>の写真が出ていました。
+  </p>
+  <p>
+    スライドに添えられた中国語の解説には、古公亶父について
+    <strong>「商に代わる志(翦商之志)を抱いたが、まだ力が足りないと知っていた」</strong>、
+    そして三人の息子(長子<strong>泰伯</strong>・次子<strong>仲雍</strong>・三男<strong>季歴</strong>)のうち、
+    季歴の子<strong>昌</strong>(のちの文王)を見て
+    <strong>「我が世に興る者があるとすれば、それは昌であろう」</strong>と言った、とありました。
+    この一言が、第15節の泰伯・仲雍の話につながります。
+  </p>
+
+  <h2 id="s4">4. 「七月」― 一年の暮らしがまるごと入った詩 <span class="zh-inline">豳风·七月</span></h2>
+  <p>
+    『詩経』豳風「<strong>七月</strong>」は、豳の人々の<strong>一年の労働をひと月ずつ並べた</strong>長い詩です。
+    授業では8枚のスライドを使って全体が示されました。史料としての価値が高いのは、
+    <strong>西周の農村が実際に何をしていたかが、月単位で分かる</strong>からです。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:8em">時期</th><th>していること</th></tr></thead>
+    <tbody>
+      <tr><td><strong>七月</strong></td><td>大火星(Fire Star)が空を過ぎる ― <strong>季節の目印</strong>。瓜を食べる。蟋蟀(こおろぎ)は野にいる</td></tr>
+      <tr><td><strong>八月</strong></td><td>葦を刈る。糸をつむぎ始める。<strong>黒や黄の布を染め、鮮やかな赤は若君の衣に</strong>。棗を打ち落とす</td></tr>
+      <tr><td><strong>九月</strong></td><td><strong>衣を配る</strong>。打ち場をならす。麻の実を集める</td></tr>
+      <tr><td><strong>十月</strong></td><td>葉が落ちる。<strong>稲を刈り、収穫を納める</strong>。蟋蟀が寝床の下に入ってくる</td></tr>
+      <tr><td><strong>一之日</strong></td><td>風が冷たい。狢(むじな)を追い、狐や山猫を取って<strong>若君の毛皮の衣</strong>を作る</td></tr>
+      <tr><td><strong>二之日</strong></td><td>寒さが厳しい。みなで集まり<strong>狩りの訓練</strong>。若い猪は自分たちに、大きいのは君に献上。<strong>氷を切り出す</strong></td></tr>
+      <tr><td><strong>三之日</strong></td><td><strong>鋤を手に取る</strong>。切った氷を氷室に納める</td></tr>
+      <tr><td><strong>四之日</strong></td><td><strong>田へ出る</strong>。妻子とともに食事を運び、田を見回る役人が来て喜ぶ</td></tr>
+      <tr><td><strong>春の日</strong></td><td>暖かくなり、鶯が鳴く。<strong>娘たちが深い籠を持って桑の若葉を摘みに行く</strong></td></tr>
+      <tr><td><strong>五月・六月</strong></td><td>蝉が鳴く。ばったが羽を鳴らす。<strong>山桃やすももを食べる</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>2つの暦が混ざっている</h3>
+  <p>
+    この詩を読むときの注意点として、<strong>「七月」「八月」と「一之日」「二之日」が別の暦</strong>である、
+    という点が挙げられます。前者は季節に合った暦(夏暦)、後者は周の暦の呼び方とされ、
+    ずれが生じます。同じ詩の中に2つの数え方が同居しているのは、
+    <strong>古い歌が、後の王朝の暦の言い方を取り込みながら伝わった</strong>ことの跡と考えられています。
+  </p>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> 「七月」には<strong>身分差がはっきり出ている</strong>。
+    娘が摘んだ桑、染めた<strong>赤い布、捕った毛皮、大きい猪 ― 良いものはすべて「若君」(公子)へ行く</strong>。
+    そして娘自身も「まもなく若君に嫁ぐ」と歌われ、<strong>悲しみ</strong>が添えられている。
+    のどかな農事暦に見えて、<strong>貢納と身分の詩</strong>でもある。
+  </div>
+
+  <!-- ======================= 第2部 ======================= -->
+  <div class="part-open">
+    <div class="num">PART 2</div>
+    <h2>名前の読み方と、建国</h2>
+    <div class="zh">周文王 · 周武王 · 牧野之战</div>
+  </div>
+
+  <h2 id="s5">5. 周文王 ― 姓・氏・名・諡の4点セット <span class="zh-inline">姓 · 氏 · 名 · 谥</span></h2>
+  <p>
+    ここは古代史を読むうえで<strong>一番実用的な知識</strong>でした。「周文王」という呼び名は
+    名前ではなく、<strong>4つの別々の要素の組み合わせ</strong>だということです。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:7em">要素</th><th style="width:6em">この人の場合</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td><strong>姓</strong> <span class="zh-inline">surname</span></td><td><strong>姫</strong>(き / ji)</td><td>血の集団の名。<strong>同じ姓どうしは結婚しない</strong>という原則に関わる、一番古い単位</td></tr>
+      <tr><td><strong>氏</strong> <span class="zh-inline">clan branch name</span></td><td><strong>周</strong>(zhou)</td><td>姓から分かれた枝の名。<strong>土地や官職から取る</strong>ことが多い(前回の「造父が趙城を与えられて趙氏」と同じ仕組み)</td></tr>
+      <tr><td><strong>名</strong> <span class="zh-inline">given name</span></td><td><strong>昌</strong>(chang)</td><td>本人の名前</td></tr>
+      <tr><td><strong>諡</strong> <span class="zh-inline">posthumous title</span></td><td><strong>文</strong>(wen)</td><td><strong>死後</strong>に、生前の行いを評価してつけられる称号。生きている間は「文王」と呼ばれていない</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> <strong>諡は死んでからつく</strong>。
+    だから「文王が…と言った」という記述は、<strong>後の人が後の呼び名で書いている</strong>ということ。
+    同じ理屈で<strong>「武王」も死後の名</strong>。史料の中の呼び名から
+    <strong>「これは同時代の記録か、後代の記述か」を見分ける手がかり</strong>になる。
+  </div>
+
+  <h2 id="s6">6. 周武王と牧野の戦い ― 牧誓の4つの罪状 <span class="zh-inline">牧野之战 · 牧誓</span></h2>
+  <p>
+    文王の子が<strong>武王</strong>。スライドでは牧野の戦いの<strong>進軍図</strong>(周軍が西から渭水沿いに東進し、
+    孟津で黄河を渡り、朝歌の南の牧野で商軍と衝突する)が示されました。
+  </p>
+
+  <h3>牧誓 ― 戦いの前に読み上げられた「起訴状」</h3>
+  <p>
+    武王が決戦の朝に兵の前で述べた演説が「<strong>牧誓</strong>」(Speech at Mu Ye)です。
+    これは<strong>商を討つ理由を公に示した文書</strong>で、挙げられている罪状は4つでした。
+  </p>
+  <ol>
+    <li><strong>牝鶏が夜明けを告げる</strong>(Hen announcing the dawn) ― 商王が<strong>后妃に政治的影響力を振るわせた</strong></li>
+    <li>商王が<strong>祖先への祭祀を放棄した</strong></li>
+    <li>商王が<strong>一族を正しく遇しなかった</strong></li>
+    <li>商王が<strong>罪人や逃亡者を高い官職に就け</strong>、民を虐げさせた</li>
+  </ol>
+
+  <div class="callout">
+    <strong>ここが一番大事:</strong> よく知られる<strong>「酒池肉林」も「炮烙の刑」も、牧誓には出てこない</strong>。
+    実際の告発は<strong>①女性の政治関与 ②祭祀の放棄 ③親族の軽視 ④人事の乱れ</strong>という、
+    きわめて<strong>統治の実務に関わる4点</strong>だった。
+    派手な暴君像は<strong>後の時代に足されたもの</strong> ― これがまさに<a href="2026-09-22.html#s12">層累</a>。
+    <strong>同時代に近い文書ほど地味</strong>だと覚えておく。
+  </div>
+
+  <h2 id="s7">7. 利簋 ― 銘文と『史記』が同じ日を指す <span class="zh-inline">利簋</span></h2>
+  <p>
+    ここで二重証拠法が実演されます。スライドは左右に並べて、
+    <strong>青銅器の銘文</strong>と<strong>『史記』周本紀</strong>を比較していました。
+  </p>
+
+  <div class="pair">
+    <div class="card">
+      <div class="hd">利簋の銘文</div>
+      <span class="src">西周初期の青銅器・同時代の一次資料</span>
+      武王が商を討った。<strong>甲子(jiazi)の朝</strong>だった。
+      <strong>歳星(木星)が正しい位置にあった</strong>。商を破り、これを得た。
+      <strong>辛未(xinwei)</strong>の日、王は闌師(Lanshi)にいた。
+      <strong>右史・利</strong>に青銅を賜い、利はそれで<strong>檀公のためのこの宝器</strong>を作った。
+    </div>
+    <div class="card">
+      <div class="hd">『史記』周本紀</div>
+      <span class="src">前漢・司馬遷。事件から約900年後の記述</span>
+      <strong>二月の甲子の日の明け方</strong>、武王は朝に<strong>商の郊外の牧野</strong>に至り、
+      そこで誓いを立てた。
+    </div>
+  </div>
+
+  <p>
+    一致しているのは<strong>「甲子の日の朝」</strong>という一点ですが、これが決定的です。
+    <strong>約900年の隔たりを越えて、後世の史書が同時代の金属の記録と同じ日付を伝えていた</strong>。
+    しかも銘文には<strong>歳星の位置</strong>という天文情報が入っているので、
+    天文計算と突き合わせれば<strong>実際の年を絞り込める</strong>。
+    前回出てきた<strong>前1046年</strong>という数字は、こうして出てきたものです。
+  </p>
+
+  <h2 id="s8">8. 西周と東周 ― 名前は後からつけられた <span class="zh-inline">西周 · 东周</span></h2>
+  <p>
+    スライドはシンプルに方位の漢字だけを並べていました ―
+    <strong>東(dong) / 西(xi) / 南(nan) / 北(bei)</strong>。
+    言いたかったのは、<strong>「西周」「東周」は王朝の自称ではなく、後の人が都の位置でつけた区別</strong>だ、ということです。
+  </p>
+  <ul>
+    <li><strong>西周</strong> ― 都が西の<strong>鎬京</strong>(現在の西安あたり)にあった時期</li>
+    <li><strong>東周</strong> ― 都が東の<strong>洛邑</strong>(現在の洛陽あたり)に移って以降</li>
+  </ul>
+  <p>
+    同じ王朝を、<strong>都が動いたところで2つに切って呼んでいる</strong>だけです。
+    前回出てきた<strong>殷墟(＝殷の廃墟)</strong>が「盤庚の遷都の後」を指すのと同じで、
+    <strong>中国史の時代名には「都がどこにあったか」で切る癖がある</strong>、と覚えておくと整理しやすくなります。
+  </p>
+
+  <!-- ======================= 第3部 ======================= -->
+  <div class="part-open">
+    <div class="num">PART 3</div>
+    <h2>周公と礼の体系</h2>
+    <div class="zh">周公 · 制礼作乐</div>
+  </div>
+
+  <h2 id="s9">9. 周公 ― 礼を作った人 <span class="zh-inline">周公</span></h2>
+  <p>
+    <strong>周公</strong>(Duke of Zhou)は武王の弟で、スライドの紹介は一言でした ―
+    <strong>「周の礼の体系を設計した人」</strong>(Architect of the Zhou Ritual System)。
+    武力で商を倒したのが武王なら、<strong>倒した後の秩序を作ったのが周公</strong>です。
+  </p>
+
+  <h3>吐哺握髪 ― 食事を三度吐き出す</h3>
+  <blockquote>
+    周公は<strong>一度の食事のあいだに三度食べ物を吐き出し、一度の沐浴のあいだに三度髪を握って</strong>、
+    訪ねてきた人に会いに出た。
+    <cite>スライドの英文より</cite>
+  </blockquote>
+  <p>
+    そして続けて、<strong>「周公は食べ物を吐き出した ― そして天下はみな心を寄せた」</strong>と結ばれます。
+    ここから<strong>「吐哺握髪」</strong>という言葉が生まれ、
+    <strong>人材を求めることに全力を尽くす態度</strong>を指すようになりました。
+  </p>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> この逸話が誉め言葉として成立するには、
+    <strong>「上に立つ者は下の者を待たせてよい」が当たり前だった</strong>という前提が要る。
+    その当たり前を破ったから話になる。
+    <strong>逸話は、その時代の常識を裏返しに映している</strong>。
+  </div>
+
+  <h2 id="s10">10. 『論語』に出てくる周公と周 <span class="zh-inline">《论语》中的周公</span></h2>
+  <p>
+    周公の重みが分かるのは、<strong>500年後の孔子がどう語っているか</strong>を見たときです。
+    授業では『論語』から4か所が引かれました。
+  </p>
+
+  <h4>① 制度は引き継がれ、少しずつ変わる(2.23)</h4>
+  <blockquote>
+    子張が「十代先のことが分かるか」と尋ねた。先生が言った。
+    「<strong>殷が夏を受け継いで礼をどう変えたかは分かる。周が殷を受け継いで礼をどう変えたかも分かる。
+    だから周を継ぐ者がどうなるかは、百代先であっても分かる</strong>」。
+    <cite>『論語』為政 2.23</cite>
+  </blockquote>
+  <p>
+    孔子は<strong>「夏 → 殷 → 周」を、断絶ではなく継承と修正の連鎖として見ていた</strong>。
+    ここが重要で、<strong>王朝は入れ替わっても礼(制度)は積み上がる</strong>という歴史観になっています。
+  </p>
+
+  <h4>② 周公の夢を見なくなった(7.5)</h4>
+  <blockquote>
+    先生が言った。「<strong>ひどく衰えたものだ。もう長いこと、周公を夢に見ていない</strong>」。
+    <cite>『論語』述而 7.5</cite>
+  </blockquote>
+  <p>
+    孔子にとって周公は<strong>理想そのもの</strong>で、夢に出るほど日常的に思い描く存在でした。
+    それを見なくなった＝<strong>自分の理想を実現する望みが薄れた</strong>、という嘆きです。
+  </p>
+
+  <h4>③ 周公が魯公に与えた訓戒(18.10)</h4>
+  <blockquote>
+    周公が魯公に言った。「<strong>君子は親族を見捨てない。重臣に『使われていない』と不満を持たせない。
+    長く仕えた者を、よほどの理由なしに退けない。一人の人間に何もかもできることを求めない</strong>」。
+    <cite>『論語』微子 18.10</cite>
+  </blockquote>
+  <p>
+    <strong>牧誓の罪状と見比べる</strong>と面白いことに気づきます。牧誓が商王を責めた
+    「親族を正しく遇しなかった」「人事が乱れていた」が、そのまま<strong>周公の訓戒の裏返し</strong>になっている。
+    <strong>周は、商の失敗と名指ししたことを、自分の統治原則にした</strong>わけです。
+  </p>
+
+  <h4>④ 吾は周に従う</h4>
+  <blockquote>
+    <strong>なんと整い、なんと美しいその制度よ。私は周に従う</strong>。
+    <cite>『論語』八佾(スライドでは第4部の冒頭に置かれていた)</cite>
+  </blockquote>
+  <p>
+    この一句が、次の第4部(西周の政治社会構造)の<strong>導入</strong>として使われていました。
+    つまり<strong>「孔子がここまで褒めた仕組みとは、具体的に何だったのか」</strong>という流れです。
+  </p>
+
+  <!-- ======================= 第4部 ======================= -->
+  <div class="part-open">
+    <div class="num">PART 4</div>
+    <h2>西周の政治と社会の仕組み</h2>
+    <div class="zh">宗法制 · 分封制 · 等级制 · 井田制</div>
+  </div>
+
+  <div class="goals">
+    <div class="ttl">この部の骨格 ― 3つが噛み合って1つの仕組みになる</div>
+    <ul>
+      <li><strong>宗法制</strong> … 家の中で<strong>誰が継ぐか</strong>を決める(嫡長子)</li>
+      <li><strong>分封制</strong> … 継がなかった者を<strong>どこへ配置するか</strong>を決める(封建)</li>
+      <li><strong>井田制</strong> … その土地から<strong>どう取り分を得るか</strong>を決める(税)</li>
+    </ul>
+  </div>
+
+  <h2 id="s11">11. 宗法制 ― 嫡長子が継ぐ <span class="zh-inline">宗法制</span></h2>
+  <p>
+    スライドには<strong>木の枝の形をした図</strong>(西周宗法制度示意図)が出ていました。
+    幹がまっすぐ上に伸び、そこから枝が分かれていく形です。読み方はこうです。
+  </p>
+  <ul>
+    <li>幹の部分 ― <strong>天子の始祖 → 天子 → 天子 → 天子…</strong>と、<strong>嫡長子(正妻の長男)が代々まっすぐ継ぐ</strong>。これが<strong>大宗</strong></li>
+    <li>枝の部分 ― 継がなかった<strong>其の他の子</strong>は分かれて、<strong>諸侯国の祖</strong>になる。これが<strong>小宗</strong></li>
+    <li>その諸侯の家でも同じことが起き、継がなかった子が<strong>卿大夫の祖</strong>になる</li>
+    <li>さらにその下で分かれた子が<strong>士の祖</strong>になる</li>
+  </ul>
+  <p>
+    つまり<strong>同じルールが、天子の家でも諸侯の家でも大夫の家でも、入れ子で繰り返される</strong>。
+    そして下の層から見れば上の家は常に<strong>大宗</strong>なので、
+    <strong>血縁関係がそのまま政治的な上下関係になる</strong>という設計です。
+  </p>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 宗法制の効き目は<strong>「争いを事前に防ぐ」</strong>こと。
+    誰が継ぐかを<strong>生まれた順と母の身分で自動的に決めてしまう</strong>ので、
+    実力や人望で争う余地を最初から消している。
+    前回の夏の「<a href="2026-09-22.html#s9">禅譲から世襲へ</a>」が、ここで<strong>制度として完成</strong>する。
+  </div>
+
+  <h2 id="s12">12. 分封制と等級制 ― 天子から奴隷まで <span class="zh-inline">分封制 · 等级制</span></h2>
+  <p>
+    もう1枚の図(西周分封和等級制度示意図)は、<strong>人が段々に並んだピラミッド</strong>でした。
+    上にいくほど人数が少なく、服装が立派になる描き方です。
+  </p>
+
+  <div class="pyramid">
+    <div class="tier t1"><b>天子</b> ― 周王。全体の共通の主</div>
+    <div class="tier t2"><b>諸侯</b> ― 封じられた国の君主</div>
+    <div class="tier t3"><b>大夫</b> ― 諸侯に仕える有力な家</div>
+    <div class="tier t4"><b>士</b> ― 最下層の支配身分。実務と武を担う</div>
+    <div class="tier t5"><b>平民</b></div>
+    <div class="tier t6"><b>奴隷</b></div>
+    <div class="cap">
+      左側から「<strong>嫡長子継承</strong>」の矢印が各層に伸びている図でした ―
+      つまり<strong>どの層でも跡取りは嫡長子</strong>で、<strong>宗法制と分封制は同じ図の左右</strong>として描かれている。
+      2つは別々の制度ではなく<strong>一組</strong>だ、というのがこの図の主張。
+    </div>
+  </div>
+
+  <h3>主な封国</h3>
+  <p>
+    図の右側には、代表的な封国が縦書きで並んでいました ―
+    <strong>魯・斉・燕・衛・宋・晋</strong>。
+    ここで前回の内容とつながります。<strong>燕</strong>は琉璃河遺跡で実物が確認された国、
+    <strong>斉</strong>はのちに田氏に乗っ取られる国、<strong>晋</strong>は韓・魏・趙に分割される国です。
+    <strong>魯</strong>は周公の子が封じられた国で、上の『論語』18.10 の「魯公」がその人にあたります。
+  </p>
+
+  <h2 id="s13">13. 宜侯夨簋 ― 封建の現場の記録 <span class="zh-inline">宜侯夨簋</span></h2>
+  <p>
+    「分封制があった」と文献が言うだけでは、二重証拠法としては足りません。
+    そこで出てきたのが<strong>宜侯夨簋</strong>(ぎこうそくき / Yi Hou Ce Gui)です。
+    スライドには青銅器の写真と、びっしり文字が入った<strong>拓本</strong>が並んでいました。銘文の冒頭はこうです。
+  </p>
+
+  <blockquote>
+    四月、<strong>丁未</strong>の日。王は<strong>武王と成王が商を討ったときの地図</strong>を確認し、
+    次いで<strong>東方の地の地図</strong>を調べた。王は<strong>宜</strong>に至り、
+    <strong>社(土地の神の祭壇)に入って南を向いた</strong>。王は<strong>虞侯の夨(そく)</strong>に命じて言った ― …
+    <cite>宜侯夨簋 銘文(スライドの英訳より)</cite>
+  </blockquote>
+
+  <p>
+    短い一節ですが、情報が詰まっています。
+  </p>
+  <ul>
+    <li><strong>地図を見て決めている</strong> ― 封建は思いつきではなく、<strong>過去の遠征記録と現地の情報に基づく行政行為</strong>だった</li>
+    <li><strong>社に入って南を向く</strong> ― <strong>南面</strong>は君主の位置。<strong>儀式の場で、形式を踏んで</strong>行われた</li>
+    <li><strong>虞侯 → 宜侯</strong> ― もとは虞の君主だった夨を、<strong>宜という土地に移して封じ直している</strong>。
+      封建は「空いた土地に子を置く」だけでなく、<strong>既にいる諸侯の配置換え</strong>でもあった</li>
+  </ul>
+  <div class="callout">
+    <strong>試験に出そうな一言:</strong> 宜侯夨簋は<strong>「分封制が実際に行われた瞬間の議事録」</strong>。
+    文献(『史記』『詩経』)＋出土資料(この銘文)＝<strong>二重証拠法の成立</strong>。
+    しかも<strong>手続きの細部(地図・祭壇・南面)まで分かる</strong>のは文献では得られない情報。
+  </div>
+
+  <h2 id="s14">14. 井田制 ― 「井」の字のかたちの土地 <span class="zh-inline">井田制</span></h2>
+  <p>
+    スライドは「<strong>Well Land System 井田制</strong>」の一言だけでした。中身は名前のとおりです。
+    土地を<strong>「井」の字</strong>の形に<strong>9つの区画</strong>に分け、
+    <strong>周りの8区画を8戸が私田として耕し、中央の1区画を共同で耕して、その収穫を領主に納める</strong>という仕組み。
+  </p>
+  <p>
+    第2節の「公劉」に出てきた<strong>「共同耕作の仕組みで税を定めた」</strong>という一節が、
+    この形の原型として読まれています。
+  </p>
+  <div class="callout">
+    <strong>注意しておくこと:</strong> 井田制の詳しい説明は、実は<strong>ずっと後の『孟子』</strong>に基づいている。
+    戦国時代の孟子が<strong>「昔はこういう理想的な制度があった」</strong>と語ったもので、
+    <strong>西周に本当にこの形で存在したかは議論がある</strong>。
+    「土地と税の仕組みがあった」ことと「井の字型だった」ことは、<strong>証拠の強さが違う</strong>。
+    ここも<a href="2026-09-22.html#s1">層累</a>を疑って読む場所。
+  </div>
+
+  <h2 id="s15">15. 泰伯と仲雍 ― 譲って南へ去った二人 <span class="zh-inline">泰伯 · 仲雍</span></h2>
+  <p>
+    第3節で触れた古公亶父の三人の息子の話が、ここで回収されます。
+    父が<strong>三男の季歴</strong>(とその子の昌)に継がせたいと考えていることを察した
+    長子<strong>泰伯</strong>と次子<strong>仲雍</strong>は、<strong>自ら身を引いて南へ去った</strong>とされます。
+    スライドには、二人が山を越えていく水墨画が添えられていました。
+  </p>
+  <p>
+    そして二人は長江下流域に移り、<strong>呉の祖</strong>になったと伝えられます。
+    仲雍については、江蘇省<strong>常熟</strong>にある墓の写真が出ていて、
+    石の牌坊に<strong>「南國友恭」</strong>(南の国の、兄弟が互いを敬うこと)と刻まれていました。
+  </p>
+  <div class="callout">
+    <strong>ここが面白いところ:</strong> この話は<strong>宗法制と矛盾する</strong>。
+    嫡長子継承が原則なら、長子の泰伯が継ぐはずだった。
+    にもかかわらず<strong>「譲ったこと」が最高の徳として称えられている</strong>
+    (孔子も泰伯を「至徳」と評している)。
+    <strong>制度(嫡長子)と徳(譲る)の両方を立てるために、
+    「自分から身を引いた」という形の物語が要った</strong>と読める。
+    <strong>南京・常熟という土地から見ると身近な話</strong>でもある。
+  </div>
+
+  <h2 id="s16">16. 何尊と大盂鼎 ― 「中国」と「天命」の実物 <span class="zh-inline">何尊 · 大盂鼎</span></h2>
+
+  <h3>何尊 ― 「ここ中国に居を定める」</h3>
+  <p>
+    授業の最後に、2つの青銅器の銘文が出ました。まず<strong>何尊</strong>です。
+  </p>
+  <blockquote>
+    王ははじめて居を移し、<strong>成周</strong>に住んだ。ふたたび武王の礼を行い、天から福が下った。<br>
+    四月、丙戌の日。王は都の部屋で<strong>王族の若者たち</strong>を戒めて言った ―<br>
+    「かつてお前たちの亡き父祖は<strong>文王を助けることができた</strong>。だから文王は<strong>大いなる天命</strong>を受けたのだ。
+    武王が大邑商を攻め取ったとき、天に告げて言った ―
+    <strong>『私はこの世界の中心に住み、ここから民を治める』</strong>。<br>
+    ああ、お前たちはまだ若く、先祖がどのように天に仕えたかを知らない。<strong>天命を果たせ。慎んで祭りを行え</strong>」。<br>
+    王の戒めが終わると、彼は<strong>三十朋の貝</strong>を賜り、それで亡き父(公)のためにこの宝器を作った。<strong>王の五年</strong>のことである。
+    <cite>何尊 銘文(スライドの英訳より)</cite>
+  </blockquote>
+  <p>
+    <strong>「この世界の中心に住む」</strong>と訳されている部分の原文が、
+    前回出てきた<strong>「宅茲中國」</strong>です。<strong>「中国」という語の現存最古の用例</strong>がここにあります。
+    今回の授業で新しかったのは、<strong>前後の文脈が分かる</strong>こと ―
+    この言葉は<strong>王族の若者への訓戒</strong>の中で、
+    <strong>「先祖が天に仕えたから天命を得た。だからお前たちも祭りを絶やすな」</strong>という
+    文脈で使われていました。
+  </p>
+
+  <h3>大盂鼎 ― 殷が天命を失った理由は「酒」</h3>
+  <p>
+    もう1つが<strong>大盂鼎</strong>(だいうてい / Da Yu Ding)。大きな三本足の鼎で、内側にびっしり銘文があります。
+  </p>
+  <blockquote>
+    王はこう言った ―「<strong>盂</strong>よ。輝かしい<strong>文王は天から大いなる天命を受けた</strong>。
+    ついで<strong>武王</strong>が文王を継いで国を建て、隠れた悪を追い払い、四方を手に入れ、民を治め正した。
+    官に就いた者は<strong>誰も酒に溺れなかった</strong>。祭りのときも、誰も乱れなかった。
+    だから天は見下ろしてその子らを favor し、先の王たちを大いに守り、四方に広げた。<br>
+    私はこう聞いている ― <strong>殷が天命を落としたのは、殷の辺境の侯や領主たち、そして多くの官人が、
+    みな習慣的に酒に溺れ、そのために軍を失ったからだ</strong>」。
+    <cite>大盂鼎 銘文(スライドの英訳より)</cite>
+  </blockquote>
+
+  <div class="callout">
+    <strong>この回の締めくくり:</strong> <strong>天命思想が、後世の理屈ではなく西周当時の言葉として実物に刻まれている</strong>。
+    しかも<strong>殷が滅びた理由を「酒」に求めている</strong>点が重要で、
+    ここから<strong>「酒池肉林」という後世のイメージがどこから育ったか</strong>が見える。
+    つまり ―<br>
+    <strong>牧誓(祭祀・親族・人事の4罪)→ 大盂鼎(酒に溺れて軍を失った)→ 後世(酒池肉林の暴君)</strong>。
+    同じ話が<strong>時代が下るほど具体的で派手になっていく</strong>。
+    <a href="2026-09-22.html#s1">層累説</a>が、この授業の一次資料だけで確認できてしまう。
+  </div>
+
+  <!-- ======================= 用語集 ======================= -->
+  <h2 id="gloss">17. 用語集(中日対訳) <span class="zh-inline">术语表</span></h2>
+  <dl class="glossary">
+    <dt>后稷 ― 后稷(こうしょく)</dt>
+    <dd>周の始祖。姜嫄が神の足跡を踏んで生んだとされ、三度捨てられても家畜・木こり・鳥に助けられた。自分で食べられる年齢から農業を始めた、農の神格を帯びた人物。『詩経』大雅「生民」。</dd>
+
+    <dt>姜嫄 ― 姜嫄(きょうげん)</dt>
+    <dd>后稷の母。姜姓であることが重要で、周(姫姓)は代々<strong>姜姓の一族と婚姻</strong>を重ねている。</dd>
+
+    <dt>公刘 ― 公劉(こうりゅう)</dt>
+    <dd>豳へ一族を率いて移り、土地を測り、田と税を定め、軍を三部隊に編成した人物。『詩経』大雅「公劉」。国のかたちを作った段階を担う。</dd>
+
+    <dt>豳 ― 豳(ひん / Bin)</dt>
+    <dd>公劉が本拠にした土地。現在の陝西省彬県のあたり。『詩経』の「豳風」はこの地の歌。</dd>
+
+    <dt>古公亶父 ― 古公亶父(ここうたんぽ)</dt>
+    <dd>豳から岐山のふもとへ移った周の指導者。商に代わる志を抱きつつ、力の差を見て慎重に構えたとされる。文王(昌)の祖父。</dd>
+
+    <dt>周原 ― 周原(しゅうげん)</dt>
+    <dd>岐山の南に広がる台地。古公亶父が移ってからの周の本拠地で、のちに西周の甲骨や大量の青銅器が出土する。</dd>
+
+    <dt>七月 ― 『詩経』豳風「七月」</dt>
+    <dd>一年の農作業と暮らしを月ごとに歌った長編詩。西周の農村生活が分かる一級の史料。良い産物がすべて「公子」へ献上される構造も読み取れる。</dd>
+
+    <dt>一之日 / 二之日 ― 一之日・二之日</dt>
+    <dd>「七月」に出てくる周の暦による月の呼び方。同じ詩の中の「七月」「八月」とは別系統の暦で、2つの数え方が混在している。</dd>
+
+    <dt>姓 / 氏 ― 姓と氏</dt>
+    <dd>姓は血の集団の名(周は<strong>姫</strong>)。氏は姓から分かれた枝の名で、土地や官職から取る(周王家は<strong>周</strong>)。同姓不婚の原則に関わる。</dd>
+
+    <dt>谥 ― 諡(おくりな)</dt>
+    <dd>死後に生前の行いを評価してつけられる称号。「文王」「武王」はいずれも諡で、<strong>生きている間はそう呼ばれていない</strong>。</dd>
+
+    <dt>牧野之战 ― 牧野の戦い</dt>
+    <dd>武王が商を滅ぼした決戦。周軍は渭水沿いに東進し、孟津で黄河を渡って朝歌南方の牧野で商軍と衝突した。</dd>
+
+    <dt>牧誓 ― 牧誓(ぼくせい)</dt>
+    <dd>決戦の朝に武王が兵の前で述べた演説。商王の罪状として①后妃の政治関与(牝鶏司晨)②祖先祭祀の放棄③親族の軽視④罪人の登用、の4点を挙げる。<strong>酒池肉林などの逸話は含まない</strong>。</dd>
+
+    <dt>牝鸡司晨 ― 牝鶏司晨(ひんけいしじん)</dt>
+    <dd>めんどりが夜明けを告げる。本来の役目でない者が仕切ることの比喩で、牧誓では后妃の政治関与を指す。</dd>
+
+    <dt>利簋 ― 利簋(りき)</dt>
+    <dd>武王が商を討った甲子の朝を記録した西周初期の青銅器。歳星(木星)の位置も記され、周の建国年を絞る決め手になった。作者は右史の利、檀公のために作られた。</dd>
+
+    <dt>西周 / 东周 ― 西周・東周</dt>
+    <dd>同じ周王朝を、都の位置で分けた後世の呼び名。西周は鎬京(西安あたり)、東周は洛邑(洛陽あたり)の時期。</dd>
+
+    <dt>周公 ― 周公(しゅうこう)</dt>
+    <dd>武王の弟。周の礼の体系を設計した人物。人材を求めて食事を三度吐き出したという「吐哺握髪」の逸話で知られる。孔子が理想とした。</dd>
+
+    <dt>吐哺握发 ― 吐哺握髪(とほあくはつ)</dt>
+    <dd>食事中に三度食べ物を吐き出し、沐浴中に三度髪を握って来客に会ったという故事。人材招致に全力を尽くす態度。</dd>
+
+    <dt>宗法制 ― 宗法制(そうほうせい)</dt>
+    <dd>嫡長子(正妻の長男)が継ぐことを原則とする継承の制度。継いだ系統が大宗、分かれた系統が小宗となり、天子・諸侯・大夫の各層で入れ子に繰り返される。血縁がそのまま政治的上下関係になる。</dd>
+
+    <dt>分封制 ― 分封制(ぶんぽうせい)</dt>
+    <dd>一族や功臣を各地に封じて統治させる制度。主な封国は魯・斉・燕・衛・宋・晋。宗法制で継がなかった者の配置先でもある。</dd>
+
+    <dt>等级制 ― 等級制</dt>
+    <dd>天子 → 諸侯 → 大夫 → 士 → 平民 → 奴隷という身分の階層。各層の跡継ぎはいずれも嫡長子。</dd>
+
+    <dt>宜侯夨簋 ― 宜侯夨簋(ぎこうそくき)</dt>
+    <dd>王が地図を確認し、宜の地の社で南面して虞侯の夨を宜侯に封じたことを記す西周の青銅器。分封が実際に行われた手続きが分かる一次資料。</dd>
+
+    <dt>井田制 ― 井田制(せいでんせい)</dt>
+    <dd>土地を「井」の字の形に9区画に分け、周囲8区画を私田、中央1区画を共同で耕して納めるとされる土地・税の制度。詳細は戦国の『孟子』に基づくため、西周における実在には議論がある。</dd>
+
+    <dt>泰伯 / 仲雍 ― 泰伯・仲雍</dt>
+    <dd>古公亶父の長子と次子。弟の季歴に継がせるため自ら身を引いて南へ去り、呉の祖になったとされる。仲雍の墓は江蘇省常熟にあり「南國友恭」の牌坊が立つ。</dd>
+
+    <dt>何尊 ― 何尊(かそん)</dt>
+    <dd>成周への遷都と、王族の若者への訓戒を記す西周初期の青銅器。銘文中の「宅茲中國」が「中国」という語の現存最古の用例。王の五年に作られた。</dd>
+
+    <dt>大盂鼎 ― 大盂鼎(だいうてい)</dt>
+    <dd>盂に与えられた王の言葉を刻む大型の鼎。文王が天命を受け、武王が国を建てたこと、そして<strong>殷が天命を失ったのは酒に溺れて軍を失ったから</strong>だと述べる。天命思想を同時代の言葉で示す資料。</dd>
+  </dl>
+
+  <div class="note-gap">
+    このノートは、授業中に撮影したスライド写真<strong>46枚(IMG_1099〜IMG_1145、2026年9月22日 10:12〜11:54撮影)</strong>から起こしたものです。
+    連番に<strong>1か所のとび(IMG_1137)</strong>があり、その分のスライドは含まれていません。
+    また IMG_1139 には兵馬俑(跪射俑)の写真が写っていますが、
+    <strong>スライド単体からは前後との関係が判断できなかった</strong>ため本文には入れていません。
+    詩の引用はスライドに出ていた英訳(James Legge 系統)からの和訳で、<strong>原文の漢文そのものではありません</strong>。
+    井田制の内容、泰伯・仲雍の伝承など<strong>後世の文献に依存する部分は「とされる」と書き分け</strong>ています。
+  </div>
+
+  <div class="backlink"><a href="index.html">← 授業ノート一覧へ</a></div>
+
+</div>
+</body>
+</html>
