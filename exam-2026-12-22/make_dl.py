@@ -20,6 +20,7 @@ import make_docx  # noqa: E402
 
 NAME_JA = "中国古代史_持ち込み資料_日本語版"
 NAME_EN = "中国古代史_持ち込み資料_英語版"
+NAME_TB = "中国古代史_教科書と予想問題"
 
 
 def slim_pdf(src: Path, dst: Path):
@@ -138,6 +139,12 @@ ol.vids a,.big a{color:var(--ink);text-decoration-color:var(--accent);text-under
 
 def page() -> str:
     md = (HERE / "動画リスト.md").read_text(encoding="utf-8")
+    tbs = [row("PDF（印刷用）", "時代順の物語で基礎を読み、各章の終わりで英語の予想問題と模範解答を確かめる。A4 26ページ・約90分",
+               "dl/ancient-china-textbook.pdf", NAME_TB + ".pdf", "PDF", "dl/ancient-china-textbook.pdf"),
+           row("Word 版", "中身は PDF と同じ。書き足したいとき用",
+               "dl/ancient-china-textbook.docx", NAME_TB + ".docx", "Word（.docx）"),
+           row("ウェブ版", "スマホでそのまま読む用",
+               "dl/ancient-china-textbook.html", NAME_TB + ".html", "HTML", "dl/ancient-china-textbook.html")]
     pdfs = [row("日本語版（印刷用）", "英語の答え方・年表・Week 1〜12・比較表・予想問題11問（英語答案＋和訳）・用語集・人物。A4 14ページ",
                 "dl/ancient-china-exam-ja.pdf", NAME_JA + ".pdf", "PDF", "dl/ancient-china-exam-ja.pdf"),
             row("英語版（印刷用）", "同じ中身の英語だけの版。答案例と用語集はこちらから書き写す。A4 14ページ",
@@ -168,7 +175,13 @@ def page() -> str:
     <div class="sub">試験 2026-12-22（火）・範囲は三皇五帝〜唐の滅亡（Week 1〜12）。「ダウンロード」を押すとスマホにそのまま保存されます。</div>
   </header>
 
-  <h2>印刷用（PDF）</h2>
+  <h2>物語で読む教科書と予想問題（約90分）</h2>
+  <p class="lead">試験対策はまずこれ。12章を時代順に読み、章ごとに英語の問題と答えを確かめる。</p>
+  <ul class="files">
+{chr(10).join(tbs)}
+  </ul>
+
+  <h2>持ち込み資料（PDF）</h2>
   <p class="lead">コンビニ・図書館で印刷するならこれ。</p>
   <ul class="files">
 {chr(10).join(pdfs)}
@@ -201,6 +214,8 @@ if __name__ == "__main__":
     DL.mkdir(exist_ok=True)
     slim_pdf(HERE / f"{NAME_JA}.pdf", DL / "ancient-china-exam-ja.pdf")
     slim_pdf(HERE / f"{NAME_EN}.pdf", DL / "ancient-china-exam-en.pdf")
+    slim_pdf(HERE / f"{NAME_TB}.pdf", DL / "ancient-china-textbook.pdf")
+    shutil.copyfile(HERE / "yosou.html", DL / "ancient-china-textbook.html")
     shutil.copyfile(HERE / "ja.html", DL / "ancient-china-exam-ja.html")
     shutil.copyfile(HERE / "en.html", DL / "ancient-china-exam-en.html")
     # .txt にするとスマホでもそのまま開ける。Windows のメモ帳でも崩れないよう CRLF にする
