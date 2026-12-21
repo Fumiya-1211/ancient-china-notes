@@ -139,9 +139,9 @@ ol.vids a,.big a{color:var(--ink);text-decoration-color:var(--accent);text-under
 
 def page() -> str:
     md = (HERE / "動画リスト.md").read_text(encoding="utf-8")
-    tbs = [row("PDF（印刷用）", "時代順の物語で基礎を読み、各章の終わりで英語の予想問題と模範解答を確かめる。A4 26ページ・約90分",
+    tbs = [row("PDF（印刷用）", "時代順の物語で基礎を読み、各章の終わりで英語の予想問題と模範解答を確かめる。地図9枚・写真13枚入り。A4 34ページ・約90分",
                "dl/ancient-china-textbook.pdf", NAME_TB + ".pdf", "PDF", "dl/ancient-china-textbook.pdf"),
-           row("Word 版", "中身は PDF と同じ。書き足したいとき用",
+           row("Word 版", "中身は PDF と同じ（地図・写真入り）。書き足したいとき用",
                "dl/ancient-china-textbook.docx", NAME_TB + ".docx", "Word（.docx）"),
            row("ウェブ版", "スマホでそのまま読む用",
                "dl/ancient-china-textbook.html", NAME_TB + ".html", "HTML", "dl/ancient-china-textbook.html")]

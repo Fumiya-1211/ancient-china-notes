@@ -16,6 +16,13 @@ sys.path.insert(0, str(HERE))
 import yosou_content as Y  # noqa: E402
 import yosou_story as S  # noqa: E402
 from build import md  # noqa: E402
+import figs as F  # noqa: E402
+import maps as M  # noqa: E402
+import base64  # noqa: E402
+import json  # noqa: E402
+
+IMG = HERE / "img"
+CREDITS = json.loads((IMG / "credits.json").read_text(encoding="utf-8"))
 
 PDF_NAME = "中国古代史_教科書と予想問題.pdf"
 TOOL = Path(r"C:\システム管理\_共通デザイン\html_to_pdf.py")
@@ -138,7 +145,23 @@ td.v{font-family:Georgia,serif;white-space:nowrap}
 .essay .outline{margin:4px 0 6px;padding-left:1.2em;font-size:12.4px}
 .essay .en-block p{margin:0 0 7px;text-align:justify}
 .label{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:6px}
+/* 図（地図・写真） */
+figure.fig{margin:14px 0 16px;break-inside:avoid}
+figure.fig > img{display:block;margin:0 auto;max-width:100%;height:auto;max-height:260px;border-radius:3px}
+figure.fig > svg.map{max-width:580px;margin:0 auto}
+figure.fig > figcaption{max-width:580px;margin-left:auto;margin-right:auto}
+.fig-row{display:flex;gap:10px;align-items:flex-end;justify-content:center}
+.fig-row .cell{flex:1 1 0;min-width:0;text-align:center}
+.fig-row .cell img{display:block;margin:0 auto;max-width:100%;height:auto;max-height:290px;border-radius:3px}
+.fig-row.n3 .cell img{max-height:250px}
+figcaption{margin-top:6px;font-size:11.8px;line-height:1.55;color:var(--ink-soft)}
+figcaption b{color:var(--brand)}
+.cell figcaption{text-align:left}
+.credit{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+.credits li{font-size:11px;line-height:1.5;color:var(--ink-soft);margin:2px 0;overflow-wrap:anywhere}
 @media (max-width:560px){
+  .fig-row{flex-direction:column;align-items:stretch}
+  .fig-row .cell img,.fig-row.n3 .cell img{max-height:360px}
   .sheet{padding:8px 14px 32px}
   .chap-head{flex-wrap:wrap}
   .chap-head .when{margin-left:0;text-align:left;width:100%}
@@ -154,12 +177,70 @@ def item(q, ans_en, ja=None, qcls="q en", cls="item"):
     return s + "</div>"
 
 
+COUNT = {"map": 0, "img": 0}
+
+
+def data_uri(path: Path) -> str:
+    return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def credit_line(key):
+    c = CREDITS[key]
+    return f'出典：{html.escape(c["artist"])} ／ {html.escape(c["license"])}（Wikimedia Commons）'
+
+
+def fig_html(group):
+    cells = []
+    keys = tuple(k for _, k in group)
+    for kind, key in group:
+        COUNT[kind] += 1
+        if kind == "map":
+            m = M.MAPS[key]
+            cap = f'<b>地図{COUNT["map"]}</b>　{html.escape(m["title"])}' + (f'。{html.escape(m["caption"])}' if m["caption"] else "")
+            body = M.render(key)
+        else:
+            cap = f'<b>写真{COUNT["img"]}</b>　{html.escape(F.IMG_CAPTION[key])}<span class="credit">{credit_line(key)}</span>'
+            body = f'<img src="{data_uri(IMG / (key + ".jpg"))}" alt="{html.escape(F.IMG_CAPTION[key][:40])}">'
+        cells.append((body, cap))
+    if len(cells) == 1:
+        return f'<figure class="fig">{cells[0][0]}<figcaption>{cells[0][1]}</figcaption></figure>'
+    pair = F.PAIR_CAPTION.get(keys)
+    inner = "".join(f'<div class="cell">{b}' + ("" if pair else f"<figcaption>{c}</figcaption>") + "</div>" for b, c in cells)
+    tail = ""
+    if pair:
+        nums = "・".join(c.split("</b>")[0].replace("<b>", "") for _, c in cells)
+        tail = f"<figcaption><b>{nums}</b>　{html.escape(pair)}</figcaption>"
+    return f'<figure class="fig"><div class="fig-row n{len(cells)}">{inner}</div>{tail}</figure>'
+
+
+def story_with_figs(ch):
+    after = {}
+    for idx, group in F.FIGS.get(ch["no"], []):
+        after.setdefault(idx, []).append(group)
+    out = []
+    for i, p in enumerate(ch["story"]):
+        out.append(f"<p>{md(p)}</p>")
+        for g in after.get(i, []):
+            out.append(fig_html(g))
+    return "".join(out)
+
+
+def credits_html():
+    items = [f'<li>写真「{html.escape(F.IMG_CAPTION[k].split("（")[0].split("。")[0])}」― {html.escape(c["artist"])}、{html.escape(c["license"])}'
+             f'{("（" + html.escape(c["license_url"]) + "）") if c["license_url"] else ""}、{html.escape(c["page"])}</li>'
+             for k, c in CREDITS.items()]
+    return ('<section class="chap"><div class="chap-head"><span class="chap-no">＊</span><h2>図版の出典<span class="en-t">Image credits</span></h2></div>'
+            '<p style="font-size:12px">地図の土台（陸地・川・湖）は Natural Earth（パブリックドメイン）。王朝の範囲・国の位置・道すじは、この資料のために描いたおおよその図。'
+            '写真は Wikimedia Commons から、作者と使用条件を確かめて使用した（CC BY / CC BY-SA は表示された条件で利用可、パブリックドメインと CC0 は自由に利用可）。</p>'
+            '<ul class="credits">' + "".join(items) + "</ul></section>")
+
+
 def chapter_html(ch, mins):
     out = [f'<section class="chap" id="ch{ch["no"]}">',
            f'<div class="chap-head"><span class="chap-no">{ch["no"]}</span>'
            f'<h2>{html.escape(ch["ja"])}<span class="en-t">{html.escape(ch["en"])}</span></h2>'
            f'<span class="when">{html.escape(ch["years"])}<br>{ch["weeks"]}・約{mins}分</span></div>',
-           '<div class="story">' + "".join(f"<p>{md(p)}</p>" for p in ch["story"]) + "</div>"]
+           '<div class="story">' + story_with_figs(ch) + "</div>"]
     if ch["bridge"]:
         out.append(f'<p class="bridge">{md(ch["bridge"])}</p>')
     out.append(f'<div class="qs"><h3>第{ch["no"]}章の予想問題</h3>')
@@ -217,7 +298,7 @@ def page():
         total += m
     out = [f'<!doctype html><html lang="ja"><head><meta charset="utf-8">'
            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-           f'<title>{TITLE}</title><style>{CSS}</style></head><body><div class="sheet">',
+           f'<title>{TITLE}</title><style>{CSS}{M.SVG_CSS}</style></head><body><div class="sheet">',
            f'<header class="head"><h1>{TITLE}</h1><div class="sub">{SUB}</div>'
            f'<div class="meta">南京大学 中国古代史・期末試験 2026-12-22（火）・範囲 三皇五帝〜唐の滅亡（Week 1〜12）・読む時間の合計 約{round(total)}分</div></header>']
     out.append('<table><thead><tr><th>章</th><th>内容</th><th style="text-align:right">目安</th></tr></thead><tbody>' +
@@ -229,8 +310,10 @@ def page():
                "".join(f'<tr><td><b>{k} {html.escape(n)}</b></td><td class="en">{md(e)}</td><td>{md(h)}</td></tr>' for k, n, e, h in Y.FORMATS) + "</tbody></table>")
     out.append('<table><thead><tr><th>問題文の動詞</th><th>意味</th><th>答え方</th></tr></thead><tbody>' +
                "".join(f'<tr><td class="v">{html.escape(a)}</td><td>{html.escape(b)}</td><td>{md(c)}</td></tr>' for a, b, c in Y.VERBS) + "</tbody></table></section>")
+    COUNT.update(map=0, img=0)
     for ch in S.CHAPTERS:
         out.append(chapter_html(ch, chmins[ch["no"]]))
+    out.append(credits_html())
     out.append("</div></body></html>")
     return "\n".join(out), rows, total
 
@@ -275,8 +358,21 @@ def build_docx(path: Path):
         doc.add_page_break()
         p(f"{ch['no']}　{ch['ja']}", size=15, color=W.BRAND, bold=True)
         p(f"{ch['en']}　{ch['years']}　{ch['weeks']}", size=9, color=W.MUTED)
-        for x in ch["story"]:
+        after = {}
+        for idx, group in F.FIGS.get(ch["no"], []):
+            after.setdefault(idx, []).append(group)
+        for si, x in enumerate(ch["story"]):
             p(x)
+            for group in after.get(si, []):
+                for kind, key in group:
+                    if kind == "map":
+                        doc.add_picture(str(IMG / f"map_{key}.png"), width=Mm(150 if len(group) == 1 else 110))
+                        p(f"地図　{M.MAPS[key]['title']}。{M.MAPS[key]['caption']}", size=8.5, color=grey)
+                    else:
+                        im_w, im_h = CREDITS[key]["w"], CREDITS[key]["h"]
+                        w = 110 if im_w >= im_h else 65
+                        doc.add_picture(str(IMG / f"{key}.jpg"), width=Mm(w))
+                        p(f"写真　{F.IMG_CAPTION[key]}　{credit_line(key).replace('出典：', '出典 ')}", size=8.5, color=grey)
         if ch["bridge"]:
             p("→ " + ch["bridge"], color=W.BRAND, bold=True)
         p(f"第{ch['no']}章の予想問題", size=12.5, color=W.BRAND, bold=True)
@@ -311,7 +407,29 @@ def build_docx(path: Path):
             for para in ans.split("\n\n"):
                 p(para, en=True)
             p("要旨　" + gist, size=9.5, color=grey, indent=4)
+    doc.add_page_break()
+    p("図版の出典", size=14, color=W.BRAND, bold=True)
+    p("地図の土台は Natural Earth（パブリックドメイン）。範囲・位置・道すじはこの資料のために描いたおおよその図。写真は Wikimedia Commons から作者と使用条件を確かめて使用。", size=9)
+    for k, c in CREDITS.items():
+        p(f"{F.IMG_CAPTION[k].split('（')[0].split('。')[0]} ― {c['artist']}、{c['license']} {c['license_url']} {c['page']}", size=8.5)
     doc.save(path)
+
+
+def render_map_pngs():
+    """Word 用に地図を PNG にする（2倍の細かさ）。"""
+    from playwright.sync_api import sync_playwright
+    html_s = ("<html><head><meta charset='utf-8'><style>body{margin:0;width:760px;background:#fff}" + M.SVG_CSS + "</style></head><body>"
+              + "".join(f"<div id='{k}' style='width:760px'>{M.render(k)}</div>" for k in M.MAPS) + "</body></html>")
+    tmp = HERE / "_maps_tmp.html"
+    tmp.write_text(html_s, encoding="utf-8")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(viewport={"width": 760, "height": 900}, device_scale_factor=2)
+        pg.goto(tmp.as_uri())
+        for k in M.MAPS:
+            pg.locator(f"#{k}").screenshot(path=str(IMG / f"map_{k}.png"))
+        b.close()
+    tmp.unlink()
 
 
 def drop_blank_tail(src: Path, dst: Path):
@@ -340,5 +458,6 @@ if __name__ == "__main__":
     raw.unlink()
     trimmed.unlink()
     (HERE / "dl").mkdir(exist_ok=True)
+    render_map_pngs()
     build_docx(HERE / "dl" / "ancient-china-textbook.docx")
     print("wrote", HERE / PDF_NAME)

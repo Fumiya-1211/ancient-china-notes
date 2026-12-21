@@ -1,0 +1,119 @@
+{
+ "banpo": {
+  "file": "File:Banpo basin with human face and fish designs.JPG",
+  "artist": "Prof. Gary Lee Todd",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Banpo_basin_with_human_face_and_fish_designs.JPG",
+  "w": 1000,
+  "h": 666
+ },
+ "oracle": {
+  "file": "File:Orakelknochen.JPG",
+  "artist": "Wikimedia Commons user Shizhao",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Orakelknochen.JPG",
+  "w": 800,
+  "h": 800
+ },
+ "houmuwu": {
+  "file": "File:HouMuWuDingFullView.jpg",
+  "artist": "Mlogic",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HouMuWuDingFullView.jpg",
+  "w": 1000,
+  "h": 1302
+ },
+ "hezun": {
+  "file": "File:He Zun.jpg",
+  "artist": "幽灵巴尼",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:He_Zun.jpg",
+  "w": 600,
+  "h": 600
+ },
+ "confucius": {
+  "file": "File:Confucius, fresco from a Western Han tomb of Dongping County, Shandong province, China (cropped).jpg",
+  "artist": "Anonymous Chinese painter of the Western Han period",
+  "license": "Public domain",
+  "license_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Confucius,_fresco_from_a_Western_Han_tomb_of_Dongping_County,_Shandong_province,_China_(cropped).jpg",
+  "w": 345,
+  "h": 322
+ },
+ "terracotta": {
+  "file": "File:51714-Terracota-Army.jpg",
+  "artist": "xiquinhosilva",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
+  "w": 1000,
+  "h": 662
+ },
+ "flyinghorse": {
+  "file": "File:Gansu Museum 2007 257.jpg",
+  "artist": "G41rn8",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gansu_Museum_2007_257.jpg",
+  "w": 1000,
+  "h": 750
+ },
+ "yungang": {
+  "file": "File:61292-Yungang-Grottoes (28498548881).jpg",
+  "artist": "xiquinhosilva",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:61292-Yungang-Grottoes_(28498548881).jpg",
+  "w": 1000,
+  "h": 668
+ },
+ "lanting": {
+  "file": "File:XingshuLantingxv.jpg",
+  "artist": "Wikimedia Commons user Fanghong",
+  "license": "Public domain",
+  "license_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:XingshuLantingxv.jpg",
+  "w": 363,
+  "h": 531
+ },
+ "taizong": {
+  "file": "File:Emperor Taizong Receiving the Tibetan Envoy crop.png",
+  "artist": "Yan Liben",
+  "license": "Public domain",
+  "license_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Emperor_Taizong_Receiving_the_Tibetan_Envoy_crop.png",
+  "w": 1000,
+  "h": 1500
+ },
+ "wuzetian": {
+  "file": "File:唐后行從圖 (局部) - 武則天.png",
+  "artist": "Likely to be Zhang Xuan (张萱)",
+  "license": "Public domain",
+  "license_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%90%8E%E8%A1%8C%E5%BE%9E%E5%9C%96_(%E5%B1%80%E9%83%A8)_-_%E6%AD%A6%E5%89%87%E5%A4%A9.png",
+  "w": 1000,
+  "h": 1770
+ },
+ "xuanzang": {
+  "file": "File:Xuanzang w.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "license_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Xuanzang_w.jpg",
+  "w": 1000,
+  "h": 2238
+ },
+ "dufu": {
+  "file": "File:Dufu.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "license_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Dufu.jpg",
+  "w": 1000,
+  "h": 1384
+ }
+}
