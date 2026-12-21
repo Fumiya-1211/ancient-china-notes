@@ -45,7 +45,7 @@ def videos_html(md: str) -> str:
 
     for line in md.splitlines():
         line = line.strip()
-        if not line or line.startswith("# ") or line.startswith("|---") or line.startswith("| #") or line.startswith("| 回"):
+        if not line or line.startswith("# ") or line.startswith("|---") or line.startswith("| # |") or line.startswith("| 回 |"):
             continue
         if line.startswith("## "):
             close()
